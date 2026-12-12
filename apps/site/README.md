@@ -28,6 +28,13 @@ The circle in every viewer is the outline of the enclosing sphere, so the drawin
 
 Facets are only drawn where they are known exactly: from the 3D catalogue, from the 5D records, or certified in the browser worker for 4D (`src/polytope4dEdges.mjs`).
 
+## Publications
+
+The list on https://mathematics.art/publications lives in **`src/content/publications.yml`**. To add a paper, copy an entry
+and change it; the field reference is at the top of the file. Titles go in double quotes; `*x*`, `_{…}` and `^{…}` give italic,
+subscript and superscript. The build checks every entry (required fields, year, type, DOI/arXiv format, duplicates) and stops
+with a message naming the entry, so a typo never reaches the live page. Changes go live with the next deploy.
+
 ## Tests and deploy
 
 ```powershell
