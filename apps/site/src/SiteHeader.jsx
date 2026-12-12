@@ -17,7 +17,8 @@ export function BrandMark({ className = 'ma-mark' }) {
 /**
  * Shared header for mathematics.art and its sub-sites.
  * links:   [{ key, label, href }]
- * active:  key of the current page (gets the cyan underline on the header line)
+ * active:  key of the current page – announced to screen readers (aria-current), deliberately not
+ *          highlighted: no nav item is ever marked, on any page
  * section: optional { label, href } shown next to the mark in the wordmark style, e.g. "polytopes"
  */
 export default function SiteHeader({ links, active, section, navLabel = 'Main navigation' }) {
@@ -50,8 +51,7 @@ export default function SiteHeader({ links, active, section, navLabel = 'Main na
       </button>
       <nav id={navId} className="ma-nav" aria-label={navLabel}>
         {links.map(({ key, label, href }) => (
-          <a key={key} href={href} className={active === key ? 'is-active' : undefined}
-            aria-current={active === key ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>
+          <a key={key} href={href} aria-current={active === key ? 'page' : undefined} onClick={() => setOpen(false)}>{label}</a>
         ))}
       </nav>
       {/* invisible layer under the open panel: a tap outside only closes the menu */}
