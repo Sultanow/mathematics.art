@@ -3,6 +3,6 @@
  *  Projects section of the start page (rendered from src/projects.js). */
 export const homeNavLinks = [
   { key: 'projects', label: 'Projects', href: '/#projects' },
+  { key: 'people', label: 'People', href: '/#people' },
   { key: 'publications', label: 'Publications', href: '/publications' },
-  { key: 'about', label: 'About', href: '/#about' },
 ];

@@ -44,6 +44,13 @@ function Home() {
   </main>;
 }
 function Compute(){return <main className="portal-content"><div className="portal-overline">CITIZEN SCIENCE / FUTURE WORK</div><h1>Collaborative<br/><span>compute.</span></h1><p className="portal-lead">A future distributed research workflow where volunteers can contribute verified computational results to classification problems in higher dimensions.</p><section className="portal-pane"><h2>How it could work</h2><div className="portal-process"><span>01 · Assign bounded tasks</span><span>02 · Compute locally</span><span>03 · Upload compact certificates</span><span>04 · Independently verify</span></div><p className="portal-fine">This page is a concept, not an active contribution or job-distribution service. No executable code from volunteers will run on our server without validation and isolation.</p></section></main>}
+// One title scheme everywhere: "mathematics.art" on the start page, "<Page> · mathematics.art" elsewhere.
+const PAGE_NAMES = { '/publications':'Publications', '/legal-notice':'Legal Notice', '/':'Polytopes', '/compute':'Compute · Polytopes' };
+function pageTitle(path) {
+  if (path === '/mathematics') return 'mathematics.art';
+  return `${PAGE_NAMES[path] ?? `${path.slice(1).toUpperCase()} Polytopes`} · mathematics.art`;
+}
+
 export default function DimensionPortal(){
   // Host-based landing page; one Vite build still serves all dimension routes.
   const onHomeHost = window.location.hostname === 'mathematics.art';
@@ -53,7 +60,7 @@ export default function DimensionPortal(){
   const publications = onHomeHost && homePath === '/publications';
   const path = publications ? '/publications' : legalNotice ? '/legal-notice' : mathematicsHome ? '/mathematics' : legacy() ? '/5d' : route();
   useEffect(()=>{
-    document.title=path==='/publications'?'Publications | mathematics.art':path==='/legal-notice'?'Legal Notice | mathematics.art':path==='/mathematics'?'Mathematics.art | Interactive mathematical research':path==='/5d'?'Polytope5D | Polytopes mathematics.art':path==='/'?'Polytopes | mathematics.art':`${path.slice(1).toUpperCase()} | Polytopes mathematics.art`;
+    document.title=pageTitle(path);
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#1a1a1a');
   },[path,mathematicsHome]);
   if (publications) return <Publications/>;

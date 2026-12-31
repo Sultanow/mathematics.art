@@ -8,7 +8,6 @@ import eldarTeam from './assets/home/eldar-team.webp';
 import malikTeam from './assets/home/malik-team.webp';
 import andreasTeam from './assets/home/andreas-team.webp';
 
-
 const collaborators = [
   { key: 'malik', name: 'Malik Amir', place: 'Longueuil, Quebec', country: 'Canada', image: malikTeam },
   { key: 'andreas', name: 'Andreas Hatziiliou', place: 'Laval, Quebec', country: 'Canada', image: andreasTeam },
@@ -25,26 +24,6 @@ function useNoIndex() {
   }, []);
 }
 
-function Orbits() {
-  return (
-    <svg className="imp-orbits" viewBox="0 0 600 420" aria-hidden="true" focusable="false">
-      <defs>
-        <linearGradient id="imp-ring" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#33d7f0" stopOpacity="0" />
-          <stop offset=".45" stopColor="#33d7f0" stopOpacity=".45" />
-          <stop offset="1" stopColor="#5fe3f5" stopOpacity=".7" />
-        </linearGradient>
-        <radialGradient id="imp-node"><stop offset="0" stopColor="#effdff" /><stop offset=".25" stopColor="#7febfa" stopOpacity=".75" /><stop offset="1" stopColor="#33d7f0" stopOpacity="0" /></radialGradient>
-      </defs>
-      <circle cx="420" cy="250" r="230" fill="none" stroke="url(#imp-ring)" strokeWidth="1.2" />
-      <circle cx="420" cy="250" r="170" fill="none" stroke="url(#imp-ring)" strokeWidth="1" opacity=".45" />
-      <path d="M150 150 A300 300 0 0 1 330 30" fill="none" stroke="#5fe3f5" strokeOpacity=".65" strokeWidth="2" strokeLinecap="round" strokeDasharray="0 9" />
-      <circle cx="330" cy="30" r="13" fill="url(#imp-node)" />
-      <circle cx="600" cy="140" r="9" fill="url(#imp-node)" opacity=".7" />
-    </svg>
-  );
-}
-
 export default function Impressum() {
   useNoIndex();
   return (
@@ -52,38 +31,37 @@ export default function Impressum() {
       <SiteHeader links={homeNavLinks} />
       <main>
         <section className="imp-hero math-container" aria-labelledby="imp-title">
-          <Orbits />
           <p className="math-overline">LEGAL INFORMATION</p>
           <h1 id="imp-title" className="imp-title">Legal Notice</h1>
           <p className="imp-lead">Information pursuant to § 5 DDG and § 18 (2) MStV (German law)</p>
         </section>
 
-        <section className="imp-provider math-container" aria-label="Contact">
-          <figure className="imp-portrait imp-portrait--lg">
-            <img src={eldarTeam} alt="Portrait of Eldar Sultanow" width="520" height="520" decoding="async" />
-          </figure>
-          <div className="imp-provider-body">
-            <h2>Dr. Eldar Sultanow</h2>
-            <address>
-              Hofer Str. 19<br />
-              95183 Zedtwitz<br />
-              Germany
-            </address>
-            <dl className="imp-contact">
-              <div><dt>E-Mail</dt><dd><a href="mailto:mail@sultanow.de">mail@sultanow.de</a></dd></div>
-              <div><dt>Phone</dt><dd><a href="tel:+491777982193">+49 177 7982193</a></dd></div>
-            </dl>
-          </div>
-        </section>
-
-        <section className="imp-team math-container" aria-label="Team">
-          <div className="imp-team-grid">
+        {/* same tiles as the people on the start page */}
+        <section className="imp-contacts math-container" aria-label="Contact">
+          <div className="mh-tiles">
+            <article className="mh-tile mh-person">
+              <div className="mh-person-photo">
+                <img src={eldarTeam} alt="Portrait of Eldar Sultanow" width="520" height="520" decoding="async" />
+              </div>
+              <div className="imp-person-body">
+                <h2>Dr. Eldar Sultanow</h2>
+                <address>
+                  Hofer Str. 19<br />
+                  95183 Zedtwitz<br />
+                  Germany
+                </address>
+                <dl className="imp-contact">
+                  <div><dt>E-Mail</dt><dd><a href="mailto:mail@sultanow.de">mail@sultanow.de</a></dd></div>
+                  <div><dt>Phone</dt><dd><a href="tel:+491777982193">+49 177 7982193</a></dd></div>
+                </dl>
+              </div>
+            </article>
             {collaborators.map(({ key, name, place, country, image }) => (
-              <article className="imp-person" key={key}>
-                <figure className="imp-portrait imp-portrait--sm">
+              <article className="mh-tile mh-person" key={key}>
+                <div className="mh-person-photo">
                   <img src={image} alt={`Portrait of ${name}`} width="520" height="520" loading="lazy" decoding="async" />
-                </figure>
-                <div>
+                </div>
+                <div className="imp-person-body">
                   <h3>{name}</h3>
                   <p>{place}<br />{country}</p>
                 </div>

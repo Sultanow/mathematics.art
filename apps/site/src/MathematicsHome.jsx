@@ -33,14 +33,14 @@ const people = [
 ];
 
 // Hero cut-outs are pre-normalised (same face scale, eyes on one line, face centred), so in the
-// photo tile they only differ in horizontal position (faces at 25 / 50 / 75 %) and stacking order.
+// photo tile they only differ in horizontal position (heads on the quarter lines) and stacking order.
 const heroPeople = [
   { key: 'eldar', image: eldarHero, slot: 'left' },
   { key: 'malik', image: malikHero, slot: 'center' },
   { key: 'andreas', image: andreasHero, slot: 'right' },
 ];
 
-// The page is rendered by JavaScript, so the browser's own jump to "/#projects" or "/#about"
+// The page is rendered by JavaScript, so the browser's own jump to "/#projects" or "/#people"
 // (coming from another page) happens before the section exists. Jump there once it is rendered
 // and again when fonts and images have settled, unless the reader has started scrolling.
 function useScrollToHash() {
@@ -112,7 +112,7 @@ export default function MathematicsHome() {
           </div>
         </section>
 
-        <section id="team" className="mh-section math-container" aria-labelledby="mh-people-title">
+        <section id="people" className="mh-section math-container" aria-labelledby="mh-people-title">
           <header className="mh-section-head">
             <h2 id="mh-people-title">People</h2>
             <p>Three collaborators in Germany and Canada.</p>
@@ -133,15 +133,6 @@ export default function MathematicsHome() {
           </div>
         </section>
 
-        <section id="about" className="mh-section math-container" aria-labelledby="mh-about-title">
-          <header className="mh-section-head">
-            <h2 id="mh-about-title">About</h2>
-          </header>
-          <div className="mh-about">
-            <p className="mh-about-lead">Data and software behind our publications.</p>
-            <p className="mh-about-text">This site makes the datasets, visualisations and computations from our papers accessible: searchable classifications, geometric visualisations and reproducible experiments.</p>
-          </div>
-        </section>
       </main>
 
       <SiteFooter />
