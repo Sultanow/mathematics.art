@@ -13,10 +13,6 @@ import andreasHero from './assets/home/andreas-hero.webp';
 import eldarTeam from './assets/home/eldar-team.webp';
 import malikTeam from './assets/home/malik-team.webp';
 import andreasTeam from './assets/home/andreas-team.webp';
-import heroIcosahedron from './assets/home/hero-icosahedron.svg';
-import heroMesh from './assets/home/hero-mesh.svg';
-
-
 
 const people = [
   {
@@ -36,59 +32,13 @@ const people = [
   },
 ];
 
-// Hero cut-outs are pre-normalised (same face scale, eyes on one line, face centred),
-// so the three slots below only differ in horizontal position and stacking order.
+// Hero cut-outs are pre-normalised (same face scale, eyes on one line, face centred), so in the
+// photo tile they only differ in horizontal position (faces at 25 / 50 / 75 %) and stacking order.
 const heroPeople = [
-  { key: 'eldar', name: 'Eldar', image: eldarHero, slot: 'left' },
-  { key: 'malik', name: 'Malik', image: malikHero, slot: 'center' },
-  { key: 'andreas', name: 'Andreas', image: andreasHero, slot: 'right' },
+  { key: 'eldar', image: eldarHero, slot: 'left' },
+  { key: 'malik', image: malikHero, slot: 'center' },
+  { key: 'andreas', image: andreasHero, slot: 'right' },
 ];
-
-function HeroOrbits() {
-  // Stage coordinates: 1000 × 680. The trio's faces sit at x = 230 / 500 / 770, eyes at y ≈ 330.
-  return (
-    <svg className="math-hero-orbits" viewBox="0 0 1000 680" aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="mh-disc" cx="500" cy="400" r="345" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#33d7f0" stopOpacity=".085" />
-          <stop offset=".62" stopColor="#33d7f0" stopOpacity=".035" />
-          <stop offset="1" stopColor="#33d7f0" stopOpacity="0" />
-        </radialGradient>
-        <linearGradient id="mh-ring" x1="0" y1="60" x2="0" y2="560" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#5fe3f5" stopOpacity=".85" />
-          <stop offset=".55" stopColor="#33d7f0" stopOpacity=".38" />
-          <stop offset="1" stopColor="#33d7f0" stopOpacity="0" />
-        </linearGradient>
-        <linearGradient id="mh-outer" x1="60" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#33d7f0" stopOpacity="0" />
-          <stop offset=".3" stopColor="#33d7f0" stopOpacity=".5" />
-          <stop offset=".75" stopColor="#5fe3f5" stopOpacity=".7" />
-          <stop offset="1" stopColor="#33d7f0" stopOpacity=".18" />
-        </linearGradient>
-        <radialGradient id="mh-node">
-          <stop offset="0" stopColor="#effdff" />
-          <stop offset=".25" stopColor="#7febfa" stopOpacity=".75" />
-          <stop offset="1" stopColor="#33d7f0" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      {/* the circle the portraits sit in */}
-      <circle cx="500" cy="400" r="345" fill="url(#mh-disc)" />
-      <circle cx="500" cy="400" r="345" stroke="url(#mh-ring)" strokeWidth="1.5" fill="none" />
-      <circle cx="500" cy="400" r="282" stroke="url(#mh-ring)" strokeWidth="1" fill="none" opacity=".35" />
-
-      {/* sweeping outer orbit, from the upper left over the top down the right side */}
-      <path d="M115 286 A440 440 0 1 1 953.5 550.5" stroke="url(#mh-outer)" strokeWidth="1.3" fill="none" />
-      {/* dotted segment leading into the ring */}
-      <path d="M124 263 A400 400 0 0 1 300 54" stroke="#5fe3f5" strokeOpacity=".7" strokeWidth="2.2"
-        strokeLinecap="round" strokeDasharray="0 9" fill="none" />
-
-      <circle cx="300" cy="54" r="16" fill="url(#mh-node)" />
-      <circle cx="760" cy="19" r="11" fill="url(#mh-node)" opacity=".8" />
-      <circle cx="953.5" cy="550.5" r="9" fill="url(#mh-node)" opacity=".6" />
-    </svg>
-  );
-}
 
 // The page is rendered by JavaScript, so the browser's own jump to "/#projects" or "/#about"
 // (coming from another page) happens before the section exists. Jump there once it is rendered
@@ -121,23 +71,13 @@ export default function MathematicsHome() {
       <SiteHeader links={homeNavLinks} />
 
       <main>
-        <section className="math-hero" aria-labelledby="math-title">
-          <div className="math-hero-bg" aria-hidden="true">
-            <img className="math-hero-mesh" src={heroMesh} alt="" decoding="async" />
-          </div>
-
-          <div className="math-hero-inner">
-            <img className="math-hero-ico" src={heroIcosahedron} alt="" aria-hidden="true" decoding="async" />
-
-            <div className="math-hero-copy">
-              <h1 id="math-title" className="math-wordtitle">mathematics<span className="math-wordtitle-dot">.</span>art</h1>
-              <p className="math-intro">Mathematical visualization, computation, and research tools.</p>
-            </div>
-
-            <div className="math-hero-stage" role="img" aria-label="Portraits of Eldar, Malik and Andreas">
-              <HeroOrbits />
+        <section className="mh-hero math-container" aria-labelledby="math-title">
+          <h1 id="math-title" className="mh-wordmark">mathematics<span className="math-wordtitle-dot">.</span>art</h1>
+          <div className="mh-hero-grid">
+            <p className="mh-intro">Mathematical visualization, computation, and research tools.</p>
+            <div className="mh-photo" role="img" aria-label="Portraits of Eldar, Malik and Andreas">
               {heroPeople.map(({ key, image, slot }) => (
-                <div className={`math-hero-photo math-hero-photo--${slot}`} key={key}>
+                <div className={`mh-figure mh-figure--${slot}`} key={key}>
                   <img src={image} alt="" width="880" height="821" loading="eager" decoding="async"
                     fetchPriority={slot === 'center' ? 'high' : 'auto'} />
                 </div>
@@ -146,50 +86,60 @@ export default function MathematicsHome() {
           </div>
         </section>
 
-        <section id="projects" className="math-section math-section--projects math-container" aria-label="Projects">
-          <div className="math-project-grid math-project-grid--triple">
-            {projects.map(({ key, title, text, url, status, visual }) => {
+        <section id="projects" className="mh-section math-container" aria-labelledby="mh-projects-title">
+          <header className="mh-section-head">
+            <h2 id="mh-projects-title">Projects</h2>
+            <p>Interactive tools built on the data of our papers.</p>
+          </header>
+          <div className="mh-tiles">
+            {projects.map(({ key, title, text, url, status, visual }, i) => {
               const live = status === 'live';
-              const Card = live ? 'a' : 'div';
+              const Tile = live ? 'a' : 'div';
               return (
-                <Card className={`math-project-card${live ? '' : ' is-planned'}`} key={key} {...(live ? { href: url } : {})}>
-                  <div className="math-card-visual" aria-hidden="true">
+                <Tile className={`mh-tile mh-project ${live ? 'is-live' : 'is-planned'}`} key={key} {...(live ? { href: url } : {})}>
+                  <div className="mh-tile-meta">
+                    <span className="mh-index">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="mh-status">{live ? <>Live <span aria-hidden="true">↗</span></> : 'In preparation'}</span>
+                  </div>
+                  <div className="mh-project-visual" aria-hidden="true">
                     <img src={visual} alt="" loading="lazy" decoding="async" />
                   </div>
-                  <div className="math-card-copy">
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                    {live
-                      ? <span className="math-card-arrow" aria-hidden="true">→</span>
-                      : <span className="math-card-status">In preparation</span>}
-                  </div>
-                </Card>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </Tile>
               );
             })}
           </div>
         </section>
 
-        <section id="team" className="math-section math-container" aria-labelledby="math-team-title">
-          <div className="math-section-heading"><p className="math-overline">THE PEOPLE</p><h2 id="math-team-title">Curiosity is collaborative.</h2><p>Three collaborators, a shared fascination for computational mathematics.</p></div>
-          <div className="math-team-grid">
+        <section id="team" className="mh-section math-container" aria-labelledby="mh-people-title">
+          <header className="mh-section-head">
+            <h2 id="mh-people-title">People</h2>
+            <p>Three collaborators in Germany and Canada.</p>
+          </header>
+          <div className="mh-tiles">
             {people.map(({ key, name, image, affiliation, bio }) => (
-              <figure className="math-person" key={key}>
-                <div className="math-portrait"><img src={image} alt={`Portrait of ${name}`} width="520" height="520" loading="lazy" decoding="async" /></div>
+              <figure className="mh-tile mh-person" key={key}>
+                <div className="mh-person-photo">
+                  <img src={image} alt={`Portrait of ${name}`} width="520" height="520" loading="lazy" decoding="async" />
+                </div>
                 <figcaption>
                   <strong>{name}</strong>
-                  <span className="math-person-affiliation">{affiliation}</span>
-                  <p className="math-person-bio">{bio}</p>
+                  <span className="mh-affiliation">{affiliation}</span>
+                  <p>{bio}</p>
                 </figcaption>
               </figure>
             ))}
           </div>
         </section>
 
-        <section id="about" className="math-about">
-          <div className="math-container math-about-inner">
-            <p className="math-overline">ABOUT</p>
-            <h2>Data and software<br/><em>behind our publications.</em></h2>
-            <div><p>This site makes the datasets, visualisations and computations from our papers accessible: searchable classifications, geometric visualisations and reproducible experiments.</p></div>
+        <section id="about" className="mh-section math-container" aria-labelledby="mh-about-title">
+          <header className="mh-section-head">
+            <h2 id="mh-about-title">About</h2>
+          </header>
+          <div className="mh-about">
+            <p className="mh-about-lead">Data and software behind our publications.</p>
+            <p className="mh-about-text">This site makes the datasets, visualisations and computations from our papers accessible: searchable classifications, geometric visualisations and reproducible experiments.</p>
           </div>
         </section>
       </main>
