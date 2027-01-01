@@ -73,7 +73,7 @@ export const PORTRAIT_FRAMES = {
 };
 
 /** Scale a curve to the given height, centre it in the 400 × 300 box (y down) and return an SVG path. */
-export function framePath(points, { height = 236, cx = 200, cy = 150 } = {}) {
+export function framePath(points, { height = 216, cx = 200, cy = 138 } = {}) {
   const xs = points.map(p => p[0]);
   const ys = points.map(p => p[1]);
   const scale = height / (Math.max(...ys) - Math.min(...ys));

@@ -9,7 +9,7 @@ export default function PortraitFrame({ image, alt, frame, headX = 0.5, lazy = t
   const id = useId().replace(/:/g, '');
   const { name, formula, points } = FRAMES[frame];
   const d = useMemo(() => framePath(points()), [points]);
-  const size = 312; // rendered size of the 520 px cut-out: head ≈ a third of the frame's width
+  const size = 286; // rendered size of the 520 px cut-out: head ≈ a third of the frame's width; frame bottom leaves room for the label
   return (
     <>
       <svg className="mh-portrait" viewBox="0 0 400 300" role="img" aria-label={alt}>
