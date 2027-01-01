@@ -93,7 +93,7 @@ export default function MathematicsHome() {
             <h2 id="mh-projects-title">Projects</h2>
             <p>Interactive tools built on the data of our papers.</p>
           </header>
-          <div className="mh-tiles">
+          <div className={`mh-tiles mh-project-tiles is-${projects.length}`}>
             {projects.map(({ key, title, text, url, status, visual }, i) => {
               const live = status === 'live';
               const Tile = live ? 'a' : 'div';

@@ -55,6 +55,9 @@ main>.mh-section:last-child{padding-bottom:clamp(76px,8vw,116px)}
 .mh-project.is-live:hover{background-color:rgba(255,255,255,.035)}
 .mh-project.is-live:hover .mh-status span{transform:translate(2px,-2px)}
 .mh-project.is-planned .mh-project-visual img{opacity:.6}
+/* four projects: one row on wide screens, two by two in between */
+@media(min-width:1181px){.mh-project-tiles.is-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:821px) and (max-width:1180px){.mh-project-tiles.is-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* people */
 .mh-person-photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--math-grid)}

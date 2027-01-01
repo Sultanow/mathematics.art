@@ -256,6 +256,82 @@ def card_collatz():
     write('card-collatz.svg', W, H, ''.join(body))
 
 
+
+def syracuse_levels(depth):
+    """Exact law of S = Σ 3^(j-1) 2^-(a_1+…+a_j) modulo 3^n, n = 0 … depth (same recursion as
+    src/syracuse/syracuseLaw.js): μ_n(x) = ½ ν_n(2x) + ½ μ_n(2x) along the single cycle of units."""
+    mus = [np.array([1.0])]
+    for n in range(1, depth + 1):
+        prev, M, L = mus[-1], 3 ** n, 2 * 3 ** (n - 1)
+        g = lambda u: prev[(u - 1) // 3] if u % 3 == 1 else 0.0
+        mu = np.zeros(M)
+        h, w, u = 0.0, 1.0, 1
+        for _ in range(min(L, 1100)):
+            w *= 0.5; u = 2 * u % M; h += w * g(u)
+        h /= 1 - 2.0 ** -L
+        mu[1] = h
+        nxt = 1
+        for _ in range(1, L):
+            x = nxt // 2 if nxt % 2 == 0 else (nxt + M) // 2
+            h = 0.5 * g(nxt) + 0.5 * h
+            mu[x] = h; nxt = x
+        mus.append(mu)
+    return mus
+
+
+def card_syracuse():
+    """The 3-adic integers as nested discs – every disc a residue class, its three inner discs the
+    next digit – filled with the mass of the Syracuse law. The class x ≡ 0 (mod 3) is empty (dashed),
+    the heaviest chain of classes is drawn in cyan."""
+    W, H, D = 240, 200, 4
+    R, RHO, TWIST = 88.0, 0.462, 0.0
+    cx, cy = W / 2, H / 2
+    mus = syracuse_levels(D)
+    discs = []
+
+    def rec(x, y, r, j, res, ang):
+        discs.append((x, y, r, j, res))
+        if j == D:
+            return
+        cr = r * RHO
+        d = r - cr - 0.035 * r
+        for k in range(3):
+            th = ang + k * 2 * math.pi / 3
+            rec(x + d * math.cos(th), y - d * math.sin(th), cr, j + 1, res + k * 3 ** j, ang + TWIST)
+
+    rec(cx, cy, R, 0, 0, math.pi / 2)
+    mass = lambda j, res: mus[j][res]
+    fmax = max(3 ** D * mass(j, c) for x, y, r, j, c in discs if j == D)
+    heavy, res = [], 0
+    for j in range(1, D + 1):
+        res = max((res + k * 3 ** (j - 1) for k in range(3)), key=lambda c: mass(j, c))
+        heavy.append((j, res))
+    heavy = set(heavy)
+    fills, outlines, empty, accent = [], {}, [], []
+    for x, y, r, j, c in discs:
+        m = mass(j, c)
+        circ = f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}"/>'
+        if m == 0:
+            if j <= 2:
+                empty.append(circ)
+            continue
+        if j == D:
+            op = 0.05 + 0.72 * (3 ** D * m / fmax) ** 0.6
+            fills.append(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r * 0.86)}" fill="{CYAN}" fill-opacity="{op:.2f}"/>')
+        elif (j, c) in heavy:
+            accent.append(circ)
+        else:
+            outlines.setdefault(j, []).append(circ)
+    body = [f'<g stroke="{INK}" stroke-opacity=".28" stroke-width=".5" stroke-dasharray="1.6 2.2">{"".join(empty)}</g>',
+            ''.join(fills)]
+    for j in sorted(outlines):
+        op, wd = 0.85 - 0.14 * j, 0.95 - 0.14 * j
+        body.append(f'<g stroke="{INK}" stroke-opacity="{op:.2f}" stroke-width="{wd:.2f}">{"".join(outlines[j])}</g>')
+    body.append(f'<g stroke="{CYAN}" stroke-width="1.1">{"".join(accent)}</g>')
+    CROP['card-syracuse.svg'] = (cx - R - 4, cy - R - 4, 2 * R + 8, 2 * R + 8)
+    write('card-syracuse.svg', W, H, ''.join(body))
+
 card_polytope()
 card_spectral()
 card_collatz()
+card_syracuse()

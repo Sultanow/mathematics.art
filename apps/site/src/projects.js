@@ -1,6 +1,7 @@
 import cardPolytope from './assets/home/card-polytope.svg';
 import cardSpectral from './assets/home/card-spectral.svg';
 import cardCollatz from './assets/home/card-collatz.svg';
+import cardSyracuse from './assets/home/card-syracuse.svg';
 
 /**
  * Research applications of mathematics.art – one entry per sub-site.
@@ -21,6 +22,14 @@ export const projects = [
     url: 'https://polytopes.mathematics.art',
     status: 'live',
     visual: cardPolytope,
+  },
+  {
+    key: 'syracuse',
+    title: 'Syracuse Law',
+    text: 'The 3-adic law behind Collatz-type dynamics: its density and primitive Fourier energy, computed exactly.',
+    url: 'https://syracuse.mathematics.art',
+    status: 'live',
+    visual: cardSyracuse,
   },
   {
     key: 'spectral',
