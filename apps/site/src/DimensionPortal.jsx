@@ -7,6 +7,7 @@ import MathematicsHome from './MathematicsHome.jsx';
 import Impressum from './Impressum.jsx';
 import Publications from './Publications.jsx';
 import SyracuseApp from './syracuse/SyracuseApp.jsx';
+import CollatzApp from './collatz/CollatzApp.jsx';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import './portal.css';
@@ -46,7 +47,7 @@ function Home() {
 }
 function Compute(){return <main className="portal-content"><div className="portal-overline">CITIZEN SCIENCE / FUTURE WORK</div><h1>Collaborative<br/><span>compute.</span></h1><p className="portal-lead">A future distributed research workflow where volunteers can contribute verified computational results to classification problems in higher dimensions.</p><section className="portal-pane"><h2>How it could work</h2><div className="portal-process"><span>01 · Assign bounded tasks</span><span>02 · Compute locally</span><span>03 · Upload compact certificates</span><span>04 · Independently verify</span></div><p className="portal-fine">This page is a concept, not an active contribution or job-distribution service. No executable code from volunteers will run on our server without validation and isolation.</p></section></main>}
 // One title scheme everywhere: "mathematics.art" on the start page, "<Page> · mathematics.art" elsewhere.
-const PAGE_NAMES = { '/syracuse':'Syracuse law', '/publications':'Publications', '/legal-notice':'Legal Notice', '/':'Polytopes', '/compute':'Compute · Polytopes' };
+const PAGE_NAMES = { '/collatz':'Collatz-type maps', '/syracuse':'Syracuse law', '/publications':'Publications', '/legal-notice':'Legal Notice', '/':'Polytopes', '/compute':'Compute · Polytopes' };
 function pageTitle(path) {
   if (path === '/mathematics') return 'mathematics.art';
   return `${PAGE_NAMES[path] ?? `${path.slice(1).toUpperCase()} Polytopes`} · mathematics.art`;
@@ -60,11 +61,13 @@ export default function DimensionPortal(){
   const legalNotice = onHomeHost && homePath === '/legal-notice';
   const publications = onHomeHost && homePath === '/publications';
   const syracuse = window.location.hostname === 'syracuse.mathematics.art';
-  const path = syracuse ? '/syracuse' : publications ? '/publications' : legalNotice ? '/legal-notice' : mathematicsHome ? '/mathematics' : legacy() ? '/5d' : route();
+  const collatz = window.location.hostname === 'collatz.mathematics.art';
+  const path = collatz ? '/collatz' : syracuse ? '/syracuse' : publications ? '/publications' : legalNotice ? '/legal-notice' : mathematicsHome ? '/mathematics' : legacy() ? '/5d' : route();
   useEffect(()=>{
     document.title=pageTitle(path);
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#1a1a1a');
   },[path,mathematicsHome]);
+  if (collatz) return <CollatzApp/>;
   if (syracuse) return <SyracuseApp/>;
   if (publications) return <Publications/>;
   if (legalNotice) return <Impressum/>;

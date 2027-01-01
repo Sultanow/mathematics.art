@@ -1,0 +1,125 @@
+/* Tool pages (syracuse.mathematics.art, collatz.mathematics.art, …) – build on the tiles and section heads of mathematics-home.css */
+.tp-section{scroll-margin-top:24px}
+.tp-hero{padding-block:clamp(64px,7vw,104px) 0}
+.tp-title{font-family:'Mathematics Art Display',var(--math-display);font-weight:300;letter-spacing:.02em;font-size:clamp(46px,5vw,72px);line-height:1.02;margin:0 0 0 -.05em;color:var(--math-paper)}
+.tp-math{font-family:'Cambria Math','STIX Two Math',Georgia,serif}
+.tp-formula{margin:26px 0 0;font-size:clamp(19px,2vw,24px);line-height:1.7;color:var(--math-paper)}
+.tp-formula sub,.tp-formula sup{font-size:.62em}
+.tp-formula-gap{display:inline-block;width:1.4em}
+.tp-lead{max-width:760px;margin:16px 0 0;font-size:16px;line-height:1.65;color:#cfcbc3}
+.tp-lead a{color:var(--math-ice)!important;text-decoration:underline;text-decoration-color:rgba(159,243,255,.35);text-underline-offset:4px}
+.tp-lead a:hover{text-decoration-color:currentColor}
+
+.tp-panel{border:1px solid var(--math-grid)}
+.tp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:14px 20px;border-bottom:1px solid var(--math-grid)}
+.tp-stepper{display:flex;align-items:center;gap:10px}
+.tp-stepper button,.tp-toggle button{font:inherit;font-size:14px;color:var(--math-paper);background:transparent;border:1px solid var(--math-line);height:32px;min-width:32px;padding:0 11px;cursor:pointer}
+.tp-stepper button:disabled{opacity:.35;cursor:default}
+.tp-stepper input[type=range]{width:clamp(120px,18vw,220px);accent-color:#70dce5}
+.tp-n{font-size:14px;min-width:54px;font-variant-numeric:tabular-nums}
+.tp-toggle{display:flex}
+.tp-toggle{flex-wrap:wrap}
+.tp-toggle button+button{margin-left:-1px}
+.tp-toggle button[aria-pressed=true]{background:rgba(112,220,229,.14);border-color:rgba(112,220,229,.5);color:#e9fdff}
+.tp-stats{display:flex;gap:28px;margin:0 0 0 auto}
+.tp-stats div{display:flex;flex-direction:column;gap:2px}
+.tp-stats dt{font-size:12px;color:#a9a59d}
+.tp-stats dd{margin:0;font-size:17px;font-variant-numeric:tabular-nums}
+.tp-density{position:relative;margin:6px 4px 2px}
+.tp-density canvas{display:block;touch-action:pan-y}
+.tp-wait{display:grid;place-items:center;height:330px;color:#8f8b84;font-size:14px}
+.tp-cross{position:absolute;width:1px;background:rgba(255,255,255,.3);pointer-events:none}
+.tp-dot{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#70dce5;box-shadow:0 0 0 2px #1a1a1a;pointer-events:none}
+.tp-tip{position:absolute;z-index:2;display:flex;flex-direction:column;transform:translate(12px,-100%);padding:7px 10px;background:#252525;border:1px solid var(--math-line);font-size:12px;line-height:1.45;white-space:nowrap;pointer-events:none}
+.tp-tip.is-left{transform:translate(calc(-100% - 12px),-100%)}
+.tp-tip span{color:#a9a59d}
+.tp-tip strong{font-weight:600;color:var(--math-paper);font-variant-numeric:tabular-nums}
+.tp-note{max-width:820px;margin:18px 0 0;font-size:14px;line-height:1.65;color:#a9a59d}
+
+.tp-charts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tp-chart{padding:16px 18px 6px}
+.tp-chart figcaption{margin-bottom:6px;font-family:var(--math-display);font-size:17px;color:var(--math-paper)}
+.tp-chart figcaption span{margin-left:10px;font-family:'Segoe UI',system-ui,sans-serif;font-size:12px;color:#8f8b84}
+.tp-line{position:relative}
+.tp-line svg{display:block;overflow:visible;touch-action:pan-y}
+.tp-grid{stroke:rgba(255,255,255,.08);stroke-width:1}
+.tp-zero{stroke:rgba(255,255,255,.32);stroke-width:1}
+.tp-axis{fill:#8f8b84;font-size:11px;font-family:'Segoe UI',system-ui,sans-serif}
+.tp-axis-name{font-style:italic}
+.tp-series{fill:none;stroke:#70dce5;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.tp-mark{fill:#70dce5;stroke:#1a1a1a;stroke-width:2}
+.tp-mark.is-hollow{fill:#1a1a1a;stroke:#70dce5;stroke-width:1.75}
+.tp-crossline{stroke:rgba(255,255,255,.3);stroke-width:1}
+.tp-key{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0 0;font-size:13px;color:#a9a59d}
+.tp-key-item{display:inline-flex;align-items:center;gap:8px}
+.tp-key-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#70dce5}
+.tp-key-dot.is-hollow{background:transparent;box-shadow:inset 0 0 0 1.75px #70dce5}
+
+.tp-table-wrap{margin-top:26px;overflow-x:auto;border:1px solid var(--math-grid)}
+.tp-table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.tp-table th,.tp-table td{padding:8px 16px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--math-line-soft)}
+.tp-table thead th{font-size:12px;font-weight:400;color:#a9a59d}
+.tp-table tbody th{font-weight:500;color:var(--math-paper)}
+.tp-table td{color:#dedbd4}
+.tp-table th:last-child,.tp-table td:last-child{text-align:left;color:#8f8b84}
+.tp-table td.is-live{color:#70dce5}
+.tp-table tbody tr:last-child>*{border-bottom:0}
+
+.tp-card{display:flex;flex-direction:column;padding:22px 24px 28px}
+.tp-card-index{margin-bottom:22px;font-size:11px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:#a9a59d}
+.tp-card h3{margin:0 0 10px;font-size:21px;font-weight:500;letter-spacing:-.005em;color:var(--math-paper)}
+.tp-card p{margin:0;font-size:14.5px;line-height:1.6;color:#bdb9b1}
+.tp-link{transition:background .2s}
+.tp-link:hover{background:rgba(255,255,255,.03)}
+.tp-link .tp-card-index{color:var(--math-accent)}
+
+@media(max-width:900px){.tp-charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.tp-root .mh-tiles:not(.tp-charts){grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){
+  .tp-controls{padding:12px 14px;gap:12px 18px}
+  .tp-stats{margin-left:0;width:100%}
+  .tp-formula-gap{display:block;height:0}
+  .tp-chart{padding:14px 10px 4px}
+}
+
+/* form fields, status and progress */
+.tp-field{display:flex;align-items:center;gap:10px;margin:0}
+.tp-field label{font-size:14px;color:#cfcbc3}
+.tp-field input{width:76px;height:32px;padding:0 10px;font:inherit;font-size:14px;color:var(--math-paper);background:transparent;border:1px solid var(--math-line);font-variant-numeric:tabular-nums}
+.tp-field input.is-wide{width:190px}
+.tp-field input:focus{outline:none;border-color:rgba(112,220,229,.6)}
+.tp-field input[aria-invalid=true]{border-color:#d98c7a}
+.tp-hint{font-size:12px;color:#8f8b84}
+.tp-hint.is-error{color:#e0a090}
+.tp-status{display:flex;align-items:center;gap:12px;min-height:44px;padding:10px 20px;font-size:13px;color:#a9a59d;border-bottom:1px solid var(--math-grid)}
+.tp-progress{position:relative;display:inline-block;width:120px;height:3px;background:rgba(255,255,255,.1)}
+.tp-progress span{position:absolute;inset:0 auto 0 0;background:#70dce5;transition:width .15s}
+.tp-table-wrap.is-flush{margin:0;border:0}
+.tp-table-wrap.is-stale{opacity:.45;transition:opacity .2s}
+.tp-note-top{margin:0 0 18px}
+.tp-left{text-align:left!important}
+.tp-inline{padding:0;font:inherit;color:var(--math-ice);background:none;border:0;border-bottom:1px solid rgba(159,243,255,.35);cursor:pointer}
+.tp-series.is-ink{stroke:#ebe7df;stroke-width:1.5;opacity:.75}
+.tp-visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* basin table with share bars */
+.tp-basins tbody th{text-align:left;font-weight:400}
+.tp-basins thead th:first-child{text-align:left}
+.tp-cycle-min{display:block;font-size:15px;font-weight:500;color:var(--math-paper)}
+.tp-cycle-path{display:block;max-width:260px;overflow:hidden;text-overflow:ellipsis;font-size:12px;color:#8f8b84}
+.tp-bar-col{width:32%;min-width:120px}
+.tp-bar{position:relative;display:block;height:14px}
+.tp-bar-fill{position:absolute;inset:0 auto 0 0;background:#70dce5;border-radius:0 3px 3px 0;min-width:2px}
+.tp-bar-ref{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#ebe7df;box-shadow:0 0 0 2px #1a1a1a}
+.tp-key-bar{display:inline-block;width:16px;height:9px;background:#70dce5;border-radius:0 2px 2px 0}
+.tp-key-tick{display:inline-block;width:2px;height:14px;background:#ebe7df}
+.tp-table td:last-child{color:#dedbd4}
+.tp-basins th:last-child,.tp-basins td:last-child{text-align:right}
+
+@media(max-width:700px){
+  .tp-hide-narrow{display:none}
+  .tp-status{padding:10px 14px}
+  .tp-bar-col{width:auto;min-width:70px}
+  .tp-cycle-path{max-width:140px}
+  .tp-table th,.tp-table td{padding:8px 10px}
+}

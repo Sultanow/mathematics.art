@@ -1,0 +1,171 @@
+/**
+ * Basins of attraction of the maps T_c(n) = n/2 (n even), (3n + c)/2 (n odd), c ≥ −1 odd,
+ * on the positive integers – counted exactly for all n ≤ N.
+ *
+ * First passage: numbers are handled in increasing order, and the orbit of n is followed until it
+ * falls below n – then n lies in the basin of that smaller value, which is already known. An orbit
+ * that never falls below n runs into a cycle whose members all exceed n – possibly n's own, possibly a
+ * cycle with a larger minimum that has not been met yet; Brent's cycle detection finds it. (Even n fall
+ * below at once: T(n) = n/2.) Orbits that do neither within the step limit are counted as unresolved.
+ */
+
+export const step = (c, n) => (n % 2 === 0 ? n / 2 : (3 * n + c) / 2);
+const LIMIT = 2 ** 52;
+
+/** The cycle through its smallest member m: members in orbit order, length, number of odd members. */
+export function describeCycle(c, m) {
+  const members = [m];
+  for (let x = step(c, m); x !== m; x = step(c, x)) members.push(x);
+  return { min: m, length: members.length, odd: members.filter(x => x % 2 === 1).length, members };
+}
+
+/** Smallest member of the cycle through x. */
+function cycleMin(c, x) {
+  let m = x;
+  for (let y = step(c, x); y !== x; y = step(c, y)) if (y < m) m = y;
+  return m;
+}
+
+/**
+ * Basin of every n ≤ N (index into `cycles`, sorted by minimum; −1 = unresolved), with natural shares
+ * over [1, N], logarithmic shares over the window [N^(1/1.1), N] (the window ratio of the paper's
+ * measurements; cumulative logarithmic sums from 1 converge only like 1/log N) and natural shares at
+ * every power of ten ≤ N.
+ */
+export function computeBasins(c, N, { maxSteps = 1e5, onProgress } = {}) {
+  const basin = new Int16Array(N + 1); // 1-based cycle id in order of discovery, 0 = unresolved
+  const found = []; // minima in order of discovery
+  const idOf = new Map();
+  const count = [0];
+  const windowSum = [0];
+  const powers = [];
+  const windowStart = Math.ceil(N ** (1 / 1.1));
+  let windowTotal = 0;
+  let nextMark = 10;
+  for (let n = 1; n <= N; n += 1) {
+    let b;
+    if (n % 2 === 0) {
+      b = basin[n / 2];
+    } else {
+      // Brent: compare x with a tortoise that jumps to x at steps 1, 2, 4, 8, …
+      let x = n;
+      let tortoise = n;
+      let power = 1;
+      let lam = 0;
+      let steps = 0;
+      for (;;) {
+        x = x % 2 === 0 ? x / 2 : (3 * x + c) / 2;
+        if (x < n) { b = basin[x]; break; }
+        lam += 1;
+        if (x === tortoise) {
+          const m = cycleMin(c, x);
+          if (!idOf.has(m)) { found.push(m); idOf.set(m, found.length); count.push(0); windowSum.push(0); }
+          b = idOf.get(m);
+          break;
+        }
+        if (lam === power) { tortoise = x; power *= 2; lam = 0; }
+        steps += 1;
+        if (steps > maxSteps || x > LIMIT) { b = 0; break; }
+      }
+    }
+    basin[n] = b;
+    count[b] += 1;
+    if (n >= windowStart) { windowSum[b] += 1 / n; windowTotal += 1 / n; }
+    if (n === nextMark || n === N) {
+      powers.push({ N: n, shares: count.slice(1).map(k => k / n) });
+      if (n === nextMark) nextMark *= 10;
+    }
+    if (onProgress && (n & 0x3ffff) === 0) onProgress(n / N);
+  }
+  // report cycles sorted by their minimum
+  const order = found.map((m, i) => i).sort((i, j) => found[i] - found[j]);
+  const pick = arr => order.map(i => arr[i + 1]);
+  return {
+    basin,
+    cycles: order.map(i => describeCycle(c, found[i])),
+    natural: pick(count).map(k => k / N),
+    logarithmic: pick(windowSum).map(s => s / windowTotal),
+    window: [windowStart, N],
+    unresolved: count[0],
+    powers: powers.map(p => ({ N: p.N, shares: order.map(i => p.shares[i] ?? 0) })),
+  };
+}
+
+/** The orbit of n until it enters a cycle (or the step limit): values, index where the cycle starts. */
+export function orbit(c, n, maxSteps = 1e5) {
+  const seen = new Map();
+  const values = [];
+  let x = n;
+  while (!seen.has(x) && values.length <= maxSteps && x <= LIMIT) {
+    seen.set(x, values.length);
+    values.push(x);
+    x = step(c, x);
+  }
+  const cycleStart = seen.has(x) ? seen.get(x) : -1;
+  return { values, cycleStart };
+}
+
+const gcd = (a, b) => { a = Math.abs(a); b = Math.abs(b); while (b) [a, b] = [b, a % b]; return a; };
+
+/** Euler's totient. */
+export function phi(m) {
+  let result = m;
+  let k = m;
+  for (let p = 2; p * p <= k; p += 1) {
+    if (k % p === 0) { while (k % p === 0) k /= p; result -= result / p; }
+  }
+  if (k > 1) result -= result / k;
+  return result;
+}
+
+/**
+ * Completely invariant classes of exactly known density for gcd(c, 6) = 1 (Props. 5.1 and 5.2):
+ * B_e = {gcd(n, c) = e} with density φ(c/e)/c for every divisor e of c, and, among the integers prime
+ * to c, the cosets of H = ⟨2, 3⟩ ≤ (ℤ/cℤ)^×, each of density φ(c)/(c·[G : H]).
+ * Returns a classifier n ↦ class index and the list of classes.
+ */
+export function invariantClasses(c) {
+  if (c < 5 || gcd(c, 6) !== 1) return null;
+  // the subgroup generated by 2 and 3 modulo c
+  const inH = new Uint8Array(c);
+  const stack = [1];
+  inH[1] = 1;
+  while (stack.length) {
+    const g = stack.pop();
+    for (const k of [2, 3]) {
+      const h = (g * k) % c;
+      if (!inH[h]) { inH[h] = 1; stack.push(h); }
+    }
+  }
+  const H = [];
+  for (let r = 0; r < c; r += 1) if (inH[r]) H.push(r);
+  // cosets of H in the units
+  const coset = new Int32Array(c).fill(-1);
+  const cosets = [];
+  for (let g = 1; g < c; g += 1) {
+    if (gcd(g, c) !== 1 || coset[g] >= 0) continue;
+    const idx = cosets.length;
+    for (const h of H) coset[(g * h) % c] = idx;
+    cosets.push(g);
+  }
+  const index = cosets.length;
+  const classes = [];
+  const divisorClass = new Map();
+  for (let e = 1; e <= c; e += 1) {
+    if (c % e !== 0) continue;
+    if (e === 1) {
+      cosets.forEach((g, i) => classes.push({
+        kind: 'coset', e: 1, g, label: index > 1 ? `gcd(n, ${c}) = 1, n ≡ ${g}·H` : `gcd(n, ${c}) = 1`,
+        density: phi(c) / (c * index),
+      }));
+    } else {
+      divisorClass.set(e, classes.length);
+      classes.push({ kind: 'divisor', e, label: `gcd(n, ${c}) = ${e}`, density: phi(c / e) / c });
+    }
+  }
+  const classify = n => {
+    const e = gcd(n, c);
+    return e === 1 ? coset[n % c] : divisorClass.get(e);
+  };
+  return { classes, classify, index, subgroupOrder: H.length };
+}

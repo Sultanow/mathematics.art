@@ -42,9 +42,9 @@ export const projects = [
   {
     key: 'collatz',
     title: 'Collatz Dynamics',
-    text: 'Cycles, basins and predecessor structure of Collatz-type maps.',
+    text: 'Cycles and basins of the maps 3x + c: the share of the integers each cycle attracts, counted exactly.',
     url: 'https://collatz.mathematics.art',
-    status: 'planned',
+    status: 'live',
     visual: cardCollatz,
   },
 ];

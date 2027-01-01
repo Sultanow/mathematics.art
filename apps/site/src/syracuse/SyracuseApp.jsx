@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import SiteHeader from '../SiteHeader.jsx';
 import SiteFooter from '../SiteFooter.jsx';
 import '../mathematics-home.css';
-import './syracuse.css';
+import '../tools/tool-page.css';
+import { ACCENT, LineChart, niceTicks, sci, sub, sup, useWidth } from '../tools/charts.jsx';
 import PRECOMPUTED from './levels.json';
 import { residueAt } from './syracuseLaw.js';
 
@@ -20,46 +21,6 @@ const links = [
   { key: 'energy', label: 'Energy', href: '#energy' },
   { key: 'paper', label: 'Paper', href: '#paper' },
 ];
-
-const ACCENT = '#70dce5';
-const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
-const SUB = '₀₁₂₃₄₅₆₇₈₉';
-const sup = k => String(k).split('').map(d => SUP[+d]).join('');
-const sub = k => String(k).split('').map(d => SUB[+d]).join('');
-const minus = s => s.replace(/-/g, '−');
-
-/** 4.13·10⁻⁴ style, with a typographic minus. */
-function sci(v, digits = 2) {
-  if (v === 0) return '0';
-  const e = Math.floor(Math.log10(Math.abs(v)));
-  return minus(`${(v / 10 ** e).toFixed(digits)}·10${e < 0 ? '⁻' : ''}${sup(Math.abs(e))}`);
-}
-
-/** Round tick values covering [min, max]; the domain is widened to the outer ticks. */
-function niceTicks(min, max, count = 5) {
-  const raw = (max - min) / count || 1;
-  const mag = 10 ** Math.floor(Math.log10(raw));
-  const r = raw / mag;
-  const step = (r >= 7.5 ? 10 : r >= 3.5 ? 5 : r >= 1.5 ? 2 : 1) * mag;
-  const lo = Math.floor(min / step + 1e-9) * step;
-  const hi = Math.ceil(max / step - 1e-9) * step;
-  const ticks = [];
-  for (let v = lo; v <= hi + step / 2; v += step) ticks.push(Number(v.toPrecision(12)));
-  return { ticks, domain: [lo, hi], step };
-}
-
-function useWidth(ref) {
-  const [width, setWidth] = useState(0);
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    setWidth(Math.round(el.getBoundingClientRect().width));
-    const ro = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [ref]);
-  return width;
-}
 
 const tickLabel = v => (v < 1 ? String(v) : v.toLocaleString('en-US'));
 
@@ -190,79 +151,18 @@ function DensityChart({ f, n, scale }) {
   };
 
   return (
-    <div className="sy-density" ref={wrap} style={{ height }}>
+    <div className="tp-density" ref={wrap} style={{ height }}>
       <canvas ref={canvas} style={{ width: '100%', height }} onPointerMove={onMove} onPointerLeave={() => setHover(null)}
         role="img" aria-label={`Density f${sub(n)} of the Syracuse law on the units modulo 3${sup(n)}, in 3-adic order`} />
       {hover && (
         <>
-          <span className="sy-cross" style={{ left: hover.x, top: m.t, height: geom.base - m.t }} />
-          <span className="sy-dot" style={{ left: hover.x, top: hover.y }} />
-          <div className={`sy-tip${hover.x > width * 0.65 ? ' is-left' : ''}`} style={{ left: hover.x, top: Math.max(m.t, hover.y - 8) }}>
+          <span className="tp-cross" style={{ left: hover.x, top: m.t, height: geom.base - m.t }} />
+          <span className="tp-dot" style={{ left: hover.x, top: hover.y }} />
+          <div className={`tp-tip${hover.x > width * 0.65 ? ' is-left' : ''}`} style={{ left: hover.x, top: Math.max(m.t, hover.y - 8) }}>
             <span>x ≡ {residueAt(n, hover.i)} (mod 3{sup(n)})</span>
             <strong>f{sub(n)}(x) = {f[hover.i].toPrecision(5)}</strong>
           </div>
         </>
-      )}
-    </div>
-  );
-}
-
-/** One series over n; filled markers: computed in the browser, hollow: computed beforehand. */
-function LineChart({ points, tip, zeroLine = false, yLabel }) {
-  const wrap = useRef(null);
-  const width = useWidth(wrap);
-  const [hi, setHi] = useState(null);
-  const height = 250;
-  const m = { l: 56, r: 28, t: 14, b: 36 };
-  if (!points.length || width < 100) return <div className="sy-line" ref={wrap} style={{ height }} />;
-
-  const ys = points.map(p => p.y);
-  let lo = Math.min(...ys);
-  let top = Math.max(...ys);
-  if (zeroLine) { lo = Math.min(lo, 0); top = Math.max(top, 0); }
-  const pad = (top - lo) * 0.06;
-  const { ticks, domain, step } = niceTicks(lo - pad, top + pad, 5);
-  const decimals = Math.max(0, -Math.floor(Math.log10(step) + 1e-9));
-  const W = width - m.l - m.r;
-  const H = height - m.t - m.b;
-  const x0 = points[0].x;
-  const x1 = points[points.length - 1].x;
-  const sx = x => m.l + ((x - x0) / (x1 - x0)) * W;
-  const sy = y => m.t + H * (1 - (y - domain[0]) / (domain[1] - domain[0]));
-  const every = W / (x1 - x0) < 26 ? 2 : 1;
-  const path = points.map((p, i) => `${i ? 'L' : 'M'}${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join('');
-  const onMove = e => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = x0 + ((e.clientX - rect.left - m.l) / W) * (x1 - x0);
-    const k = Math.min(points.length - 1, Math.max(0, Math.round(x - x0)));
-    setHi(k);
-  };
-  const p = hi === null ? null : points[hi];
-
-  return (
-    <div className="sy-line" ref={wrap} style={{ height }}>
-      <svg width={width} height={height} role="img" aria-label={yLabel} onPointerMove={onMove} onPointerLeave={() => setHi(null)}>
-        {ticks.map(t => (
-          <g key={t}>
-            <line x1={m.l} x2={width - m.r} y1={sy(t)} y2={sy(t)} className={zeroLine && t === 0 ? 'sy-zero' : 'sy-grid'} />
-            <text x={m.l - 8} y={sy(t)} className="sy-axis" textAnchor="end" dominantBaseline="middle">{minus(t.toFixed(decimals))}</text>
-          </g>
-        ))}
-        {points.filter(q => (q.x - x0) % every === 0).map(q => (
-          <text key={q.x} x={sx(q.x)} y={height - 12} className="sy-axis" textAnchor="middle">{q.x}</text>
-        ))}
-        <text x={width - 4} y={height - 12} className="sy-axis sy-axis-name" textAnchor="end">n</text>
-        {p && <line x1={sx(p.x)} x2={sx(p.x)} y1={m.t} y2={m.t + H} className="sy-crossline" />}
-        <path d={path} className="sy-series" />
-        {points.map(q => (
-          <circle key={q.x} cx={sx(q.x)} cy={sy(q.y)} r={p === q ? 5.5 : 4} className={q.live ? 'sy-mark' : 'sy-mark is-hollow'} />
-        ))}
-        <rect x={m.l - 10} y={0} width={W + 20} height={height} fill="transparent" />
-      </svg>
-      {p && (
-        <div className={`sy-tip${sx(p.x) > width * 0.6 ? ' is-left' : ''}`} style={{ left: sx(p.x), top: sy(p.y) - 8 }}>
-          {tip(p).map((line, i) => (i ? <strong key={i}>{line}</strong> : <span key={i}>{line}</span>))}
-        </div>
       )}
     </div>
   );
@@ -299,83 +199,83 @@ export default function SyracuseApp() {
   const current = rows[n - 1];
 
   return (
-    <div className="math-root sy-root">
+    <div className="math-root tp-root">
       <SiteHeader links={links} section={{ label: 'syracuse', href: ROOT }} navLabel="Syracuse law" />
       <main>
-        <section className="sy-hero math-container" aria-labelledby="sy-title">
+        <section className="tp-hero math-container" aria-labelledby="tp-title">
           <p className="math-overline">The 3-adic Syracuse law</p>
-          <h1 id="sy-title" className="sy-title">Syracuse law</h1>
-          <p className="sy-formula sy-math">
+          <h1 id="tp-title" className="tp-title">Syracuse law</h1>
+          <p className="tp-formula tp-math">
             S = ∑<sub>j≥1</sub> 3<sup>j−1</sup> 2<sup>−(a<sub>1</sub>+⋯+a<sub>j</sub>)</sup>,
-            <span className="sy-formula-gap" />P(a<sub>i</sub> = k) = 2<sup>−k</sup>
+            <span className="tp-formula-gap" />P(a<sub>i</sub> = k) = 2<sup>−k</sup>
           </p>
-          <p className="sy-lead">
+          <p className="tp-lead">
             A random series in the 3-adic integers with independent geometric exponents. Its law underlies{' '}
             <a href={TAO} target="_blank" rel="noreferrer">Tao’s theorem</a> that almost all Collatz orbits attain almost bounded
             values. Below, its density and its primitive Fourier energies are computed exactly, in your browser.
           </p>
         </section>
 
-        <section id="density" className="mh-section math-container sy-section" aria-labelledby="sy-density-title">
+        <section id="density" className="mh-section math-container tp-section" aria-labelledby="tp-density-title">
           <header className="mh-section-head">
-            <h2 id="sy-density-title">Density modulo 3ⁿ</h2>
+            <h2 id="tp-density-title">Density modulo 3ⁿ</h2>
             <p>f<sub>n</sub>(x) = 3<sup>n</sup> P(S ≡ x mod 3<sup>n</sup>), residues in 3-adic order.</p>
           </header>
-          <div className="sy-panel">
-            <div className="sy-controls">
-              <div className="sy-stepper" role="group" aria-label="Level n">
+          <div className="tp-panel">
+            <div className="tp-controls">
+              <div className="tp-stepper" role="group" aria-label="Level n">
                 <button type="button" onClick={() => setN(k => Math.max(1, k - 1))} disabled={n <= 1} aria-label="Decrease n">−</button>
                 <input type="range" min="1" max={DENSITY_N} value={n} onChange={e => setN(Number(e.target.value))} aria-label="Level n" />
                 <button type="button" onClick={() => setN(k => Math.min(DENSITY_N, k + 1))} disabled={n >= DENSITY_N} aria-label="Increase n">+</button>
-                <output className="sy-n">n = {n}</output>
+                <output className="tp-n">n = {n}</output>
               </div>
-              <div className="sy-toggle" role="group" aria-label="Vertical scale">
+              <div className="tp-toggle" role="group" aria-label="Vertical scale">
                 {['log', 'linear'].map(s => (
                   <button type="button" key={s} aria-pressed={scale === s} onClick={() => setScale(s)}>{s === 'log' ? 'Log' : 'Linear'}</button>
                 ))}
               </div>
-              <dl className="sy-stats">
+              <dl className="tp-stats">
                 <div><dt>max f{sub(n)}</dt><dd>{current.maxF.toFixed(2)}</dd></div>
                 <div><dt>H₂({n}) = ∫f{sub(n)}²</dt><dd>{current.H2.toFixed(4)}</dd></div>
               </dl>
             </div>
-            {densities[n] ? <DensityChart f={densities[n]} n={n} scale={scale} /> : <div className="sy-density sy-wait">Computing…</div>}
+            {densities[n] ? <DensityChart f={densities[n]} n={n} scale={scale} /> : <div className="tp-density tp-wait">Computing…</div>}
           </div>
-          <p className="sy-note">
+          <p className="tp-note">
             S is always a 3-adic unit, so residues divisible by 3 carry no mass and are left out; every block of the
             picture is a cylinder x ≡ c (mod 3<sup>k</sup>). The density f of S lies in L<sup>p</sup> for every p &lt; 2 but not in
             L<sup>2</sup>: its peaks keep growing – by a factor close to 3/2 per level – and H<sub>2</sub>(n) grows linearly in n.
           </p>
         </section>
 
-        <section id="energy" className="mh-section math-container sy-section" aria-labelledby="sy-energy-title">
+        <section id="energy" className="mh-section math-container tp-section" aria-labelledby="tp-energy-title">
           <header className="mh-section-head">
-            <h2 id="sy-energy-title">Primitive Fourier energy</h2>
+            <h2 id="tp-energy-title">Primitive Fourier energy</h2>
             <p>E<sub>n</sub> = ∑<sub>ξ ∈ (ℤ/3<sup>n</sup>ℤ)<sup>×</sup></sub> |E e(ξS/3<sup>n</sup>)|<sup>2</sup> = H<sub>2</sub>(n) − H<sub>2</sub>(n−1)</p>
           </header>
-          <div className="mh-tiles sy-charts">
-            <figure className="mh-tile sy-chart">
+          <div className="mh-tiles tp-charts">
+            <figure className="mh-tile tp-chart">
               <figcaption>E<sub>n</sub> <span>n ≥ 3</span></figcaption>
               <LineChart points={energyPoints} yLabel="Primitive Fourier energy E_n against n"
                 tip={p => [`n = ${p.x}`, `E${sub(p.x)} = ${p.y.toFixed(9)}`]} />
             </figure>
-            <figure className="mh-tile sy-chart">
+            <figure className="mh-tile tp-chart">
               <figcaption>E<sub>n</sub> − E<sub>n−1</sub> <span>in units of 10⁻⁴, n ≥ 6</span></figcaption>
               <LineChart points={stepPoints} zeroLine yLabel="Step E_n minus E_(n-1) against n"
                 tip={p => [`n = ${p.x}`, `E${sub(p.x)} − E${sub(p.x - 1)} = ${sci(p.y / 1e4)}`]} />
             </figure>
           </div>
-          <p className="sy-key">
-            <span className="sy-key-item"><i className="sy-key-dot" /> computed in your browser just now{elapsed !== null ? ` (n ≤ ${LIVE_N}, ${Math.max(1, Math.round(elapsed))} ms)` : ''}</span>
-            <span className="sy-key-item"><i className="sy-key-dot is-hollow" /> computed beforehand with the same code (n = {LIVE_N + 1}–{MAX_N})</span>
+          <p className="tp-key">
+            <span className="tp-key-item"><i className="tp-key-dot" /> computed in your browser just now{elapsed !== null ? ` (n ≤ ${LIVE_N}, ${Math.max(1, Math.round(elapsed))} ms)` : ''}</span>
+            <span className="tp-key-item"><i className="tp-key-dot is-hollow" /> computed beforehand with the same code (n = {LIVE_N + 1}–{MAX_N})</span>
           </p>
-          <p className="sy-note">
+          <p className="tp-note">
             Farrior and Sultanow prove that E<sub>n</sub> converges to its limit I faster than any power of n:
             E<sub>n</sub> = I + O(n<sup>−A</sup>) for every A &gt; 0. The statement is asymptotic. Up to n = {MAX_N} the steps
             E<sub>n</sub> − E<sub>n−1</sub> are still of order 10<sup>−4</sup>, and from n = 12 on each one is smaller than the one before.
           </p>
-          <div className="sy-table-wrap">
-            <table className="sy-table">
+          <div className="tp-table-wrap">
+            <table className="tp-table">
               <thead>
                 <tr><th scope="col">n</th><th scope="col">H<sub>2</sub>(n)</th><th scope="col">E<sub>n</sub></th><th scope="col">E<sub>n</sub> − E<sub>n−1</sub></th><th scope="col">max f<sub>n</sub></th><th scope="col">computed</th></tr>
               </thead>
@@ -395,26 +295,26 @@ export default function SyracuseApp() {
           </div>
         </section>
 
-        <section id="method" className="mh-section math-container sy-section" aria-labelledby="sy-method-title">
+        <section id="method" className="mh-section math-container tp-section" aria-labelledby="tp-method-title">
           <header className="mh-section-head">
-            <h2 id="sy-method-title">Method</h2>
+            <h2 id="tp-method-title">Method</h2>
             <p>Exact arithmetic on residues, no sampling.</p>
           </header>
           <div className="mh-tiles">
-            <article className="mh-tile sy-card">
-              <span className="sy-card-index">01</span>
+            <article className="mh-tile tp-card">
+              <span className="tp-card-index">01</span>
               <h3>Self-similarity</h3>
               <p>S = 2<sup>−a</sup>(1 + 3S′) with a geometric and S′ an independent copy of S. Modulo 3<sup>n</sup> this turns
                 the law at level n into one recursion from level n − 1.</p>
             </article>
-            <article className="mh-tile sy-card">
-              <span className="sy-card-index">02</span>
+            <article className="mh-tile tp-card">
+              <span className="tp-card-index">02</span>
               <h3>One cycle</h3>
               <p>2 is a primitive root modulo 3<sup>n</sup>: multiplying by 2 runs through all 2·3<sup>n−1</sup> units in a single
                 cycle. One value is summed directly, the others follow along the cycle, so a level costs O(3<sup>n</sup>).</p>
             </article>
-            <article className="mh-tile sy-card">
-              <span className="sy-card-index">03</span>
+            <article className="mh-tile tp-card">
+              <span className="tp-card-index">03</span>
               <h3>No Fourier transform</h3>
               <p>By Parseval, E<sub>n</sub> = H<sub>2</sub>(n) − H<sub>2</sub>(n−1) with H<sub>2</sub>(n) = 3<sup>n</sup> ∑ P(S ≡ x)<sup>2</sup>.
                 The code is checked against exhaustive enumeration for n ≤ 4.</p>
@@ -422,24 +322,24 @@ export default function SyracuseApp() {
           </div>
         </section>
 
-        <section id="paper" className="mh-section math-container sy-section" aria-labelledby="sy-paper-title">
+        <section id="paper" className="mh-section math-container tp-section" aria-labelledby="tp-paper-title">
           <header className="mh-section-head">
-            <h2 id="sy-paper-title">Paper</h2>
+            <h2 id="tp-paper-title">Paper</h2>
             <p>Joshua Farrior and Eldar Sultanow</p>
           </header>
           <div className="mh-tiles">
-            <a className="mh-tile sy-card sy-link" href={PREPRINT} target="_blank" rel="noreferrer">
-              <span className="sy-card-index">Preprint <span aria-hidden="true">↗</span></span>
+            <a className="mh-tile tp-card tp-link" href={PREPRINT} target="_blank" rel="noreferrer">
+              <span className="tp-card-index">Preprint <span aria-hidden="true">↗</span></span>
               <h3>Primitive Fourier energy of the 3-adic Syracuse law</h3>
               <p>A stopped-shell approach to boundedness and superpolynomial convergence. Preprints.org, 2026.</p>
             </a>
-            <a className="mh-tile sy-card sy-link" href={LEAN} target="_blank" rel="noreferrer">
-              <span className="sy-card-index">Lean 4 <span aria-hidden="true">↗</span></span>
+            <a className="mh-tile tp-card tp-link" href={LEAN} target="_blank" rel="noreferrer">
+              <span className="tp-card-index">Lean 4 <span aria-hidden="true">↗</span></span>
               <h3>Formal verification</h3>
               <p>The Lean 4 formalization: binary coding, Hellinger identity, carry potential and contraction. GitHub, Sultanow/collatz.</p>
             </a>
-            <a className="mh-tile sy-card sy-link" href={VIDEO} target="_blank" rel="noreferrer">
-              <span className="sy-card-index">Video <span aria-hidden="true">↗</span></span>
+            <a className="mh-tile tp-card tp-link" href={VIDEO} target="_blank" rel="noreferrer">
+              <span className="tp-card-index">Video <span aria-hidden="true">↗</span></span>
               <h3>The result explained</h3>
               <p>An explainer on superpolynomial convergence of the Fourier energy. YouTube.</p>
             </a>
