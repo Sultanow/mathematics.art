@@ -2,19 +2,19 @@
 
 Stand: 2026-11-22 (Atlas v0.9 / 3D-Inklusionspilot)
 
-Dieses Dokument beschreibt das **Wiederaufsetzen auf einem neuen Ubuntu-Server** und die dafür nötigen **einmaligen Datenoperationen**. Die eigentliche Produktivkonfiguration im Repository (`apps/polytope5d/docker-compose.yml` und `deploy.ps1`) hat Vorrang vor historischen Patch-READMEs.
+Dieses Dokument beschreibt das **Wiederaufsetzen auf einem neuen Ubuntu-Server** und die dafür nötigen **einmaligen Datenoperationen**. Die eigentliche Produktivkonfiguration im Repository (`apps/site/docker-compose.yml` und `deploy.ps1`) hat Vorrang vor historischen Patch-READMEs.
 
 ## 0. Architektur und wichtige Daten
 
 | Bestandteil | Aktueller Aufbau |
 | --- | --- |
-| Git | `https://github.com/Sultanow/polytopes`, App unter `apps/polytope5d/` |
+| Git | `https://github.com/Sultanow/mathematics.art`, App unter `apps/site/` (bis Januar 2027 in `Sultanow/polytopes` unter `apps/polytope5d/`) |
 | Frontend | React/Vite → Nginx, Compose-Service `web`, Container `polytope5d-web` |
 | Backend | FastAPI, Compose-Service `api`, Container `polytope5d-api` |
 | Datenbank | SQLite `POLYTOPE_DB=/data/polytopes.sqlite3` |
 | Persistenz | Compose-Named-Volume (derzeit `polytope5d-index` in der Compose-Datei; Docker-Projektpräfix beachten) auf `/data` der API |
 | Netzwerk | Externes Docker-Netz `n8n-net` für Traefik, internes App-Netz für Web/API |
-| Serverpfad | `/opt/polytope5d` |
+| Serverpfad | `/opt/polytope5d` (bleibt so: der Ordnername ist der Compose-Projektname und damit Teil der Volume-Namen) |
 | Live | `https://mathematics.art/`, `https://polytopes.mathematics.art/`, `/2d`, `/3d`, `/4d`, `/5d` |
 | Weitere Subdomain | `polytope5d.mathematics.art` (Kompatibilität) |
 
@@ -94,7 +94,7 @@ cd "C:\Users\sulta\git\polytopes"
 git pull
 
 # IP / SSH-Ziel anpassen; der App-Code wird unter /opt/polytope5d deployt.
-& ".\apps\polytope5d\deploy.ps1" -Server "root@NEUE_IP" -RemoteBase "/opt/polytope5d"
+& ".\apps\site\deploy.ps1" -Server "root@NEUE_IP" -RemoteBase "/opt/polytope5d"
 ```
 
 Die `deploy.ps1`-Datei erwartet standardmäßig einen konfigurierten SSH-Key; bei Bedarf `-KeyFile "C:\Pfad\zum\Schluessel"` ergänzen. Das Skript kopiert `src/`, `public/`, `api/` sowie die Konfigurationen und führt `docker compose up -d --build --wait` aus. **Vorher** muss `n8n-net` existieren.
@@ -181,3 +181,17 @@ Zusätzlich im Browser die Seiten `/2d`, `/3d`, `/4d`, `/5d` testen, inklusive 3
 - **Datenrechte:** Bedingungen zur Weitergabe des SageMath-3D-Klassifikationsbestands vor einer vollständigen öffentlichen Spiegelung klären.
 
 Im Gegensatz zu den ursprünglichen Patch-READMEs ist dieses Runbook die zentrale Anleitung für eine **frische Installation, Wiederherstellung und Servermigration**. Bei künftigem Wechsel von SQLite zu PostgreSQL muss insbesondere der Backup-/Restore-Abschnitt entsprechend aktualisiert werden.
+
+## Deploy über den Server-Clone
+
+Neben `deploy.ps1` (Upload vom Windows-Rechner) gibt es einen Weg ohne Upload: Auf dem Server liegt ein Clone dieses Repos unter `/opt/mathematics.art-src`. Das Deploy-Verzeichnis bleibt `/opt/polytope5d`.
+
+```bash
+cd /opt/mathematics.art-src && git fetch --depth 1 origin main && git reset --hard origin/main
+S=apps/site
+cp $S/Dockerfile $S/docker-compose.yml $S/nginx.conf $S/package.json $S/vite.config.js $S/index.html $S/.dockerignore /opt/polytope5d/
+cd /opt/polytope5d && rm -rf src public api && cp -r /opt/mathematics.art-src/$S/{src,public,api} .
+docker compose up -d --build --wait && docker compose ps
+```
+
+Vorher prüfen, dass in `/opt/polytope5d/{src,public,api}` keine Änderungen liegen, die nur auf dem Server existieren (`diff -rq --strip-trailing-cr` gegen den Clone).

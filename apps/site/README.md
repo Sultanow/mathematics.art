@@ -38,7 +38,7 @@ with a message naming the entry, so a typo never reaches the live page. Changes 
 ## Tests and deploy
 
 ```powershell
-cd apps/polytope5d
+cd apps/site
 npm test
 .\deploy.ps1
 ```

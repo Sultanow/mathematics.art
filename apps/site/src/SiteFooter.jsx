@@ -13,7 +13,7 @@ export default function SiteFooter() {
       <span className="ma-footer-sep" aria-hidden="true">·</span>
       <a href="https://mathematics.art/legal-notice">Legal Notice</a>
       <span className="ma-footer-sep" aria-hidden="true">·</span>
-      <a href="https://github.com/Sultanow/polytopes" target="_blank" rel="noreferrer">GitHub ↗</a>
+      <a href="https://github.com/Sultanow/mathematics.art" target="_blank" rel="noreferrer">GitHub ↗</a>
     </footer>
   );
 }

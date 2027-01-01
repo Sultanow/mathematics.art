@@ -1,6 +1,6 @@
 # Polytopes Atlas — Storage discipline and safe maintenance
 
-Scope: this applies to the `web` and `api` containers of `apps/polytope5d/docker-compose.yml`. Traefik and other applications are managed elsewhere.
+Scope: this applies to the `web` and `api` containers of `apps/site/docker-compose.yml`. Traefik and other applications are managed elsewhere.
 
 ## Disk inventory (Ubuntu)
 

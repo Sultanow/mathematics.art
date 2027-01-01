@@ -52,5 +52,4 @@ Write-Host "[5/5] Gesundheitscheck:" -ForegroundColor Cyan
 & ssh @sshOptions $Server "cd '$RemoteBase' && docker compose exec -T web wget -qO- http://127.0.0.1:8080/healthz"
 Check-Exit "Gesundheitscheck fehlgeschlagen"
 
-Write-Host "Fertig! https://polytope5d.mathematics.art/" -ForegroundColor Green
-Write-Host "Alternativ (falls Apex-DNS existiert): https://mathematics.art/polytope5d/"
+Write-Host "Fertig! https://mathematics.art/ und https://polytopes.mathematics.art/" -ForegroundColor Green
