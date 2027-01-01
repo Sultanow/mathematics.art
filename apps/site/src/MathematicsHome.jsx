@@ -3,6 +3,8 @@ import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import { projects } from './projects.js';
 import { homeNavLinks } from './homeNav.js';
+import PortraitFrame from './PortraitFrame.jsx';
+import { PORTRAIT_FRAMES } from './portraitShapes.js';
 import './mathematics-home.css';
 
 // Imported (not in public/) so Vite emits them under /assets/ with hashed names:
@@ -121,7 +123,7 @@ export default function MathematicsHome() {
             {people.map(({ key, name, image, affiliation, bio }) => (
               <figure className="mh-tile mh-person" key={key}>
                 <div className="mh-person-photo">
-                  <img src={image} alt={`Portrait of ${name}`} width="520" height="520" loading="lazy" decoding="async" />
+                  <PortraitFrame image={image} alt={`Portrait of ${name}`} {...PORTRAIT_FRAMES[key]} />
                 </div>
                 <figcaption>
                   <strong>{name}</strong>

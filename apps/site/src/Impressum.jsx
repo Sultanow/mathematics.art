@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import { homeNavLinks } from './homeNav.js';
+import PortraitFrame from './PortraitFrame.jsx';
+import { PORTRAIT_FRAMES } from './portraitShapes.js';
 import './mathematics-home.css';
 import './impressum.css';
 import eldarTeam from './assets/home/eldar-team.webp';
@@ -41,7 +43,7 @@ export default function Impressum() {
           <div className="mh-tiles">
             <article className="mh-tile mh-person">
               <div className="mh-person-photo">
-                <img src={eldarTeam} alt="Portrait of Eldar Sultanow" width="520" height="520" decoding="async" />
+                <PortraitFrame image={eldarTeam} alt="Portrait of Eldar Sultanow" lazy={false} {...PORTRAIT_FRAMES.eldar} />
               </div>
               <div className="imp-person-body">
                 <h2>Dr. Eldar Sultanow</h2>
@@ -59,7 +61,7 @@ export default function Impressum() {
             {collaborators.map(({ key, name, place, country, image }) => (
               <article className="mh-tile mh-person" key={key}>
                 <div className="mh-person-photo">
-                  <img src={image} alt={`Portrait of ${name}`} width="520" height="520" loading="lazy" decoding="async" />
+                  <PortraitFrame image={image} alt={`Portrait of ${name}`} lazy={false} {...PORTRAIT_FRAMES[key]} />
                 </div>
                 <div className="imp-person-body">
                   <h3>{name}</h3>

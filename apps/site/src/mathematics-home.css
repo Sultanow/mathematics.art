@@ -58,7 +58,11 @@ main>.mh-section:last-child{padding-bottom:clamp(76px,8vw,116px)}
 
 /* people */
 .mh-person-photo{position:relative;aspect-ratio:4/3;overflow:hidden;border-bottom:1px solid var(--math-grid)}
-.mh-person-photo img{position:absolute;bottom:0;left:50%;height:94%;width:auto;transform:translateX(-50%);filter:saturate(.96) contrast(1.03)}
+.mh-portrait{position:absolute;inset:0;display:block;width:100%;height:100%}
+.mh-portrait-fill{fill:rgba(51,215,240,.045)}
+.mh-portrait-line{fill:none;stroke:#70dce5;stroke-width:1.2;stroke-opacity:.9}
+.mh-curve{position:absolute;left:14px;bottom:11px;font-size:9.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#8f8b84}
+.mh-curve em{margin-left:9px;font-family:'Cambria Math','STIX Two Math',Georgia,serif;font-size:12px;font-weight:400;letter-spacing:.2px;text-transform:none;color:#bdb9b1}
 .mh-person figcaption{padding:20px 24px 30px}
 .mh-person strong{display:block;font-family:var(--math-display);font-size:21px;font-weight:500;letter-spacing:-.005em}
 .mh-affiliation{display:block;margin-top:7px;font-size:10.5px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;color:#7febfa}
@@ -80,7 +84,6 @@ main>.mh-section:last-child{padding-bottom:clamp(76px,8vw,116px)}
   .mh-project p{grid-area:text}
   .mh-person{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   .mh-person-photo{aspect-ratio:auto;min-height:100%;border-bottom:0;border-right:1px solid var(--math-grid)}
-  .mh-person-photo img{height:auto;width:96%;max-height:94%;object-fit:contain;object-position:bottom}
 }
 @media(max-width:700px){
   .math-container{width:calc(100% - 38px)}
@@ -96,7 +99,6 @@ main>.mh-section:last-child{padding-bottom:clamp(76px,8vw,116px)}
   .mh-project h3{margin-top:0}
   .mh-person{display:block}
   .mh-person-photo{aspect-ratio:4/3;min-height:0;border-right:0;border-bottom:1px solid var(--math-grid)}
-  .mh-person-photo img{height:94%;width:auto;max-height:none}
   .mh-person figcaption{padding:18px 18px 26px}
 }
 @media(prefers-reduced-motion:reduce){.mh-project,.mh-status span{transition:none}}
