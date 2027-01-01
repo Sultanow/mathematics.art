@@ -1,0 +1,77 @@
+.cat4d-page{color:#eaf6f8}.cat4d-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.cat4d-metrics>div,.cat4d-numbers>div{padding:18px;background:rgba(18,48,65,.44);border:1px solid rgba(125,224,241,.15);border-radius:10px}
+.cat4d-metrics strong{font-size:clamp(18px,2.1vw,29px);display:block}.cat4d-metrics span,.cat4d-numbers span{color:#a2bac7;font-size:12px;display:block;margin-top:7px}
+.cat4d-warning{padding:17px 20px;background:rgba(12,41,55,.6);border-left:3px solid #52c8dc;line-height:1.65;margin:16px 0 26px;font-size:14px}
+.cat4d-search form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:22px 0}.cat4d-search label{display:flex;flex-direction:column;gap:8px;font-size:13px;color:#b3cbd3}
+.cat4d-search input{width:100%;border:1px solid #456370;background:#101e2a;border-radius:6px;color:#f5feff;padding:12px;font-size:15px}
+.cat4d-form-actions{display:flex;gap:9px;align-items:end}.cat4d-form-actions button,.cat4d-pager button,.cat4d-preview-title button{background:#143449;color:#e6faff;border:1px solid #3d7a8a;border-radius:6px;padding:11px 13px;cursor:pointer}
+.cat4d-search button:disabled{opacity:.5;cursor:not-allowed}.cat4d-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cat4d-items button{display:flex;flex-direction:column;gap:7px;align-items:flex-start;text-align:left;padding:17px;border:1px solid #345260;border-radius:9px;background:rgba(21,42,57,.7);color:#eaf7fa;cursor:pointer}
+.cat4d-items button.selected{border-color:#67e6f5;background:rgba(31,83,96,.55)}.cat4d-items button span{font-size:12px;color:#b1c9d2}.cat4d-summary{font-size:13px;color:#bed4dc;margin:14px 0}
+.cat4d-pager{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:21px;font-size:12px}.cat4d-error{border:1px solid #a85152;background:rgba(125,35,35,.18);padding:13px;border-radius:6px;color:#ffe5e5;line-height:1.6}
+.cat4d-error a,.cat4d-attribution a{color:#7deaff}.cat4d-numbers{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin:17px 0}
+.cat4d-numbers>div{padding:12px 8px}.cat4d-numbers strong{display:block;font-size:19px;margin-top:6px}.cat4d-numbers span{font-size:11px;margin:0}
+.cat4d-visual{max-width:760px;margin:16px auto}.cat4d-preview-title{display:flex;justify-content:space-between;align-items:center}.cat4d-visual svg{max-width:100%;touch-action:none;user-select:none;cursor:grab;display:block;margin:auto}
+.cat4d-hint,.cat4d-note,.cat4d-attribution{font-size:12px;line-height:1.6;color:#acbec8}
+.cat4d-detail details{margin-top:20px}.cat4d-detail summary{cursor:pointer;color:#9ce9f6}.cat4d-detail pre{max-height:400px;overflow:auto;white-space:pre-wrap;word-break:break-word;background:#09121c;padding:15px;border:1px solid #284455;font-size:12px}
+@media(max-width:950px){.cat4d-search form{grid-template-columns:repeat(3,1fr)}.cat4d-items{grid-template-columns:repeat(2,1fr)}.cat4d-numbers{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:620px){.cat4d-metrics,.cat4d-items{grid-template-columns:1fr}.cat4d-search form{grid-template-columns:repeat(2,1fr)}.cat4d-numbers{grid-template-columns:repeat(2,1fr)}.cat4d-form-actions{grid-column:1/-1;justify-content:stretch}.cat4d-form-actions button{flex:1}}
+/* Certified 4D wireframe overlay controls (v0.10b). */
+.cat4d-visual-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cat4d-visual-actions label{display:flex;align-items:center;gap:6px;font-size:12px;color:#cde9ee;cursor:pointer}
+.cat4d-visual-actions input{accent-color:#45cfe3}
+.cat4d-visual-actions input:disabled{cursor:not-allowed}
+@media(max-width:620px){.cat4d-preview-title{gap:10px;flex-wrap:wrap}.cat4d-visual-actions{gap:10px}}
+/* v0.10c: the 4D explorer inherits the 5D dual canvas design. */
+.cat4d-dualview {margin:24px 0;max-width:none}
+.cat4d-dualview .dualview-toolbar button:disabled {opacity:.4;cursor:not-allowed}
+.cat4d-dual-warning {color:#eecba6;font-size:12px;padding:11px 13px;border:1px solid rgba(225,167,103,.30);border-radius:5px}
+.cat4d-dual-details {margin:12px 0 16px}
+.cat4d-dual-details summary {cursor:pointer;color:#9ce9f6;font-size:12px}
+.cat4d-dual-details pre {overflow:auto;max-height:300px;font-size:11px;background:#081522;padding:12px}
+.cat4d-page .cat4d-visual {max-width:none}
+/* v0.11: direct row access and source-position permalinks. */
+.cat4d-jump{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;border:1px solid #295364;background:rgba(16,46,64,.42);border-radius:10px;padding:18px;margin-bottom:26px}
+.cat4d-jump h2{margin:0 0 6px;font-size:18px}.cat4d-jump p{font-size:12px;color:#b9d0d8;margin:0;max-width:420px}
+.cat4d-jump form{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.cat4d-jump label{font-size:12px;color:#cde9ee}
+.cat4d-jump input{background:#0c2131;color:#e1f7fa;border:1px solid #386177;border-radius:6px;width:155px;padding:9px 11px;font:inherit}
+.cat4d-jump button,.cat4d-share button{font:inherit;font-size:12px;border:1px solid #49889a;background:#12394b;color:#d8fbff;border-radius:6px;padding:10px 14px;cursor:pointer}
+.cat4d-jump button:disabled{cursor:wait;opacity:.6}
+.cat4d-share{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 16px;font-size:12px;color:#b9e8ed}
+.cat4d-share a{color:#92e9f7;text-decoration:underline;text-underline-offset:3px}.cat4d-share span{overflow-wrap:anywhere}
+/* v0.12: exact per-shard Parquet search and explicit count operation */
+.cat4d-remote-count{display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:12px 0 20px;font-size:12px;color:#d3eef1}
+.cat4d-remote-count button{border:1px solid #538898;border-radius:6px;background:#113849;color:#d3fbff;cursor:pointer;padding:10px 14px;font:inherit}
+.cat4d-remote-count button:disabled{cursor:wait;opacity:.5}
+.cat4d-remote-count span[role=alert]{color:#ffbfbf}
+/* v0.13: readable, verifiable Parquet deep links */
+.cat4d-provenance{font-size:12px;line-height:1.6;color:#c0dde5;overflow-wrap:anywhere;margin:0 0 16px}
+.cat4d-provenance code{font-size:11px;color:#92e9f7;overflow-wrap:anywhere}
+/* v0.14: shard-by-shard completeness (never equate sampled pages with exact counts). */
+.cat4d-search select{width:100%;border:1px solid #456370;background:#101e2a;border-radius:6px;color:#f5feff;padding:12px;font-size:15px}
+.cat4d-coverage{margin:24px 0}
+.cat4d-coverage-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:22px;flex-wrap:wrap;margin-bottom:18px}
+.cat4d-coverage-heading h2{margin:0 0 9px}
+.cat4d-coverage-heading p{font-size:13px;color:#b6cbd7;max-width:700px;line-height:1.65;margin:0}
+.cat4d-coverage-summary{background:rgba(22,54,67,.7);border:1px solid #326a7b;border-radius:8px;min-width:138px;padding:12px 16px;display:flex;align-items:flex-start;flex-direction:column;gap:4px}
+.cat4d-coverage-summary strong{font-size:24px;color:#9aebf5}.cat4d-coverage-summary span{font-size:11px;color:#c4dde2}
+.cat4d-coverage-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.cat4d-coverage-shard{min-width:0;padding:12px 9px;text-align:left;color:#d7ebef;border:1px solid #345562;background:rgba(20,43,57,.75);border-radius:8px;cursor:pointer;display:flex;flex-direction:column;gap:7px}
+.cat4d-coverage-shard b{font-size:13px}.cat4d-coverage-shard span{font-size:11px;line-height:1.4;color:#9eb4c0;overflow-wrap:anywhere}
+.cat4d-coverage-shard--sampled{border-color:#538495}.cat4d-coverage-shard--exact{border-color:#4db79e;background:rgba(27,91,76,.3)}
+.cat4d-coverage-shard--exact span{color:#a6ecd1}.cat4d-coverage-shard--failed{border-color:#ba7d62;background:rgba(99,53,39,.24)}
+.cat4d-coverage-shard--failed span{color:#f0b5a5}.cat4d-coverage-shard[aria-pressed="true"]{outline:2px solid #75d8e9;outline-offset:1px}
+.cat4d-coverage-shard:disabled{opacity:.54;cursor:wait}.cat4d-coverage-shard:hover:not(:disabled){background:#19465a}
+.cat4d-coverage-total{font-size:14px;line-height:1.6;color:#a9e4da;border:1px solid #427b70;padding:12px 16px;border-radius:7px;margin-top:18px}
+/* Batyrev mirror Hodge invariants, separate from verified dual-vertex geometry. */
+.cat4d-mirror{margin:22px 0;padding:22px;border:1px solid rgba(118,214,224,.32);border-radius:12px;background:linear-gradient(115deg,rgba(31,84,94,.34),rgba(48,37,88,.19))}
+.cat4d-mirror-heading h3{font-size:18px;margin:0 0 8px}.cat4d-mirror-heading p,.cat4d-mirror-foot{font-size:12px;line-height:1.65;color:#c1d7e1;margin:0 0 14px}
+.cat4d-mirror-pair{display:grid;grid-template-columns:1fr 40px 1fr;align-items:center;gap:12px;margin-bottom:12px}
+.cat4d-mirror-side{border:1px solid rgba(125,204,229,.22);border-radius:9px;padding:17px 20px;background:rgba(11,24,41,.52);display:flex;flex-direction:column;gap:8px}
+.cat4d-mirror-side span{font-size:12px;color:#b7d4df}.cat4d-mirror-side strong{font-size:clamp(26px,3.3vw,42px);letter-spacing:-1px;color:#78dfe8}
+.cat4d-mirror-side:last-child strong{color:#c9adff}.cat4d-mirror-side small{font-size:12px;color:#c8d9e1}
+.cat4d-mirror-arrow{text-align:center;font-size:30px;color:#a9c5d8}
+.cat4d-mirror-foot{margin:10px 0 0}
+@media(max-width:1050px){.cat4d-coverage-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:720px){.cat4d-coverage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cat4d-mirror-pair{grid-template-columns:1fr}.cat4d-mirror-arrow{font-size:20px}}
+@media(max-width:420px){.cat4d-coverage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

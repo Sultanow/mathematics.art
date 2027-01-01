@@ -1,0 +1,106 @@
+# Publications on https://mathematics.art/publications
+#
+# One entry per publication. The page groups entries by year (newest first);
+# within a year the order of this file is kept.
+#
+#   title    required  in double quotes. Math: *x* italic, _{…} subscript, ^{…} superscript
+#   authors  required  list, in the order of the paper
+#   year     required  year of the volume (preprints: year of the version shown)
+#   type     required  article | preprint | chapter | book | proceedings | thesis
+#   venue    required  journal, book series, publisher or arXiv
+#   details  optional  volume (issue), pages or article number, e.g. "57 (3), 1001–1019"
+#   doi      optional  e.g. 10.1007/s11139-021-00388-w (without https://doi.org/)
+#   arxiv    optional  e.g. 2511.23047
+#   url      optional  any other link (https://…)
+#   At least one of doi, arxiv or url is required.
+#
+# The build checks every entry and stops with a message naming the entry if a field is
+# missing or misspelt, so a mistake never reaches the live page.
+
+- title: "Classification of Five-Dimensional Reflexive Polytopes Arising from Single Weight Systems"
+  authors: [Andreas Hatziiliou, Eldar Sultanow, Malik Amir]
+  year: 2026
+  type: article
+  venue: AppliedMath
+  details: "6 (11), 194"
+  doi: 10.3390/appliedmath6110194
+
+- title: "Hearing Ellipsoids: A Benchmark of Krylov, Spectral Galerkin, and Filter Diagonalization Eigensolvers"
+  authors: [Eldar Sultanow, Andreas Hatziiliou, Leonhard Faubel-Teich, Malik Amir]
+  year: 2026
+  type: article
+  venue: AppliedMath
+  details: "6 (11), 179"
+  doi: 10.3390/appliedmath6110179
+
+- title: "Hearing the Edges: Recovering a 3D Rectangular Box from Dirichlet Eigenvalues"
+  authors: [Eldar Sultanow, Andreas Hatziiliou, Cornelius May, Nane Kratzke]
+  year: 2026
+  type: article
+  venue: Axioms
+  details: "15 (4), 284"
+  doi: 10.3390/axioms15040284
+
+- title: "On Families of Elliptic Curves *E*_{*p*,*q*}: *y*^{2} = *x*^{3} − *pqx* That Intersect the Same Line *L*_{*a*,*b*}: *y* = (*a*/*b*)*x* of Rational Slope"
+  authors: [Eldar Sultanow, Anja Jeschke, Amir Darwish Tfiha, Madjid Tehrani, William J. Buchanan]
+  year: 2026
+  type: article
+  venue: AppliedMath
+  details: "6 (1), 14"
+  doi: 10.3390/appliedmath6010014
+
+- title: "Hearing the Sides: Recovering a Planar Rectangle from Eigenvalues"
+  authors: [Eldar Sultanow, Andreas Hatziiliou]
+  year: 2025
+  type: preprint
+  venue: arXiv
+  details: "2511.23047 [math.SP]"
+  arxiv: 2511.23047
+
+- title: "Diophantine imaging reveals the broken symmetry of sums of integer cubes"
+  authors: [Eldar Sultanow, Max Henkel, Idriss J. Aberkane]
+  year: 2024
+  type: article
+  venue: Scientific Reports
+  details: "14, 16"
+  doi: 10.1038/s41598-023-49960-y
+
+- title: "Machine Learning Class Numbers of Real Quadratic Fields"
+  authors: [Malik Amir, Yang-Hui He, Kyu-Hwan Lee, Thomas Oliver, Eldar Sultanow]
+  year: 2023
+  type: article
+  venue: International Journal of Data Science in the Mathematical Sciences
+  details: "1 (2), 107–134"
+  doi: 10.1142/S2810939223500016
+
+- title: "A short note on inadmissible coefficients of weight 2 and 2*k*+1 newforms"
+  authors: [Malik Amir, Andreas Hatziiliou]
+  year: 2023
+  type: article
+  venue: Annales mathématiques du Québec
+  details: "47, 389–402"
+  doi: 10.1007/s40316-021-00168-4
+
+- title: "On *L*-functions of modular elliptic curves and certain K3 surfaces"
+  authors: [Malik Amir, Letong Hong]
+  year: 2022
+  type: article
+  venue: The Ramanujan Journal
+  details: "57 (3), 1001–1019"
+  doi: 10.1007/s11139-021-00388-w
+
+- title: "Rotating Binaries"
+  authors: [Anant Gupta, Idriss J. Aberkane, Sourangshu Ghosh, Adrian Abold, Alexander Rahn, Eldar Sultanow]
+  year: 2022
+  type: article
+  venue: AppliedMath
+  details: "2 (1), 104–117"
+  doi: 10.3390/appliedmath2010005
+
+- title: "An Algorithm for Linearizing the Collatz Convergence"
+  authors: [Alexander Rahn, Eldar Sultanow, Max Henkel, Sourangshu Ghosh, Idriss J. Aberkane]
+  year: 2021
+  type: article
+  venue: Mathematics
+  details: "9 (16), 1898"
+  doi: 10.3390/math9161898
