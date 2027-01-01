@@ -7,9 +7,10 @@
 .imp-person-body{padding:20px 24px 30px}
 .imp-person-body h2,.imp-person-body h3{margin:0;font-family:var(--math-display);font-size:21px;font-weight:500;letter-spacing:-.005em;color:var(--math-paper)}
 .imp-person-body address,.imp-person-body p{margin:14px 0 0;font-style:normal;font-size:15px;line-height:1.65;color:#e4e1da}
-.imp-contact{display:flex;flex-wrap:wrap;gap:12px 36px;margin:18px 0 0;padding-top:16px;border-top:1px solid var(--math-grid)}
-.imp-contact dt{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a9a59d;margin-bottom:5px}
-.imp-contact dd{margin:0;font-size:15px}
+.imp-contact{display:grid;gap:9px;margin:24px 0 0}
+.imp-contact>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.imp-contact dt{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#a9a59d;width:62px}
+.imp-contact dd{margin:0;font-size:15px;white-space:nowrap}
 .imp-contact a{color:var(--math-ice)!important;text-decoration:underline;text-decoration-color:rgba(159,243,255,.35);text-underline-offset:4px;transition:text-decoration-color .2s}
 .imp-contact a:hover{text-decoration-color:currentColor}
 
