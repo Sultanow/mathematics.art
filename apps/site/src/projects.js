@@ -34,9 +34,9 @@ export const projects = [
   {
     key: 'spectral',
     title: 'Spectral Geometry',
-    text: 'Recovering shapes from eigenvalues: rectangles, boxes and ellipsoids with certified numerical spectra.',
+    text: 'Recovering shapes from eigenvalues, starting with the 3D box: heat-trace fits, the stability landscape and its egg.',
     url: 'https://spectral.mathematics.art',
-    status: 'planned',
+    status: 'live',
     visual: cardSpectral,
   },
   {
