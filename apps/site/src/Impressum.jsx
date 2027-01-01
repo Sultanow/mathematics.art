@@ -3,7 +3,7 @@ import SiteHeader from './SiteHeader.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import { homeNavLinks } from './homeNav.js';
 import PortraitFrame from './PortraitFrame.jsx';
-import { PORTRAIT_FRAMES } from './portraitShapes.js';
+import { LEGAL_PORTRAIT_FRAMES } from './portraitShapes.js';
 import './mathematics-home.css';
 import './impressum.css';
 import eldarTeam from './assets/home/eldar-team.webp';
@@ -43,7 +43,7 @@ export default function Impressum() {
           <div className="mh-tiles">
             <article className="mh-tile mh-person">
               <div className="mh-person-photo">
-                <PortraitFrame image={eldarTeam} alt="Portrait of Eldar Sultanow" lazy={false} {...PORTRAIT_FRAMES.eldar} />
+                <PortraitFrame image={eldarTeam} alt="Portrait of Eldar Sultanow" lazy={false} {...LEGAL_PORTRAIT_FRAMES.eldar} />
               </div>
               <div className="imp-person-body">
                 <h2>Dr. Eldar Sultanow</h2>
@@ -61,7 +61,7 @@ export default function Impressum() {
             {collaborators.map(({ key, name, place, country, image }) => (
               <article className="mh-tile mh-person" key={key}>
                 <div className="mh-person-photo">
-                  <PortraitFrame image={image} alt={`Portrait of ${name}`} lazy={false} {...PORTRAIT_FRAMES[key]} />
+                  <PortraitFrame image={image} alt={`Portrait of ${name}`} lazy={false} {...LEGAL_PORTRAIT_FRAMES[key]} />
                 </div>
                 <div className="imp-person-body">
                   <h3>{name}</h3>

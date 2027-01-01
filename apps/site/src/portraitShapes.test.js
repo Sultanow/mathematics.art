@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PORTRAIT_FRAMES, fourierCurve, fourierFormula, fourierRadius, framePath } from './portraitShapes.js';
+import { LEGAL_PORTRAIT_FRAMES, PORTRAIT_FRAMES, fourierCurve, fourierFormula, fourierRadius, framePath } from './portraitShapes.js';
 
-const frames = Object.entries(PORTRAIT_FRAMES);
+const frames = [...Object.entries(PORTRAIT_FRAMES), ...Object.entries(LEGAL_PORTRAIT_FRAMES).map(([who, f]) => [`${who} (legal)`, f])];
 
 test('curve points lie at the radius the formula gives', () => {
   const terms = [[2, 0.1, 0.3], [3, -0.05, 0]];
@@ -34,8 +34,8 @@ test('no frame is mirror-symmetric about the vertical axis', () => {
   }
 });
 
-test('every person has their own curve and its path fits above the label', () => {
-  assert.equal(new Set(frames.map(([, f]) => JSON.stringify(f.terms))).size, 3);
+test('every person has their own curve on each page, and its path fits above the label', () => {
+  assert.equal(new Set(frames.map(([, f]) => JSON.stringify(f.terms))).size, 6);
   for (const [who, { terms }] of frames) {
     const nums = framePath(fourierCurve(terms)).match(/-?\d+(\.\d+)?/g).map(Number);
     const xs = nums.filter((_, i) => i % 2 === 0); const ys = nums.filter((_, i) => i % 2 === 1);
