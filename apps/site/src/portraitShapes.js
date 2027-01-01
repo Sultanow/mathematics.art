@@ -32,7 +32,7 @@ export function fourierFormula(terms) {
 /** Each person's curve; headX = horizontal head centre in their 520 px cut-out (measured from its alpha). */
 export const PORTRAIT_FRAMES = {
   eldar: { terms: [[2, 0.09, -1.2], [3, 0.08, 0.2], [4, 0.04, 1.7]], headX: 0.566 },
-  malik: { terms: [[2, 0.07, -2], [3, 0.11, 2.64], [4, 0.04, 2.5]], headX: 0.485 },
+  malik: { terms: [[2, 0.07, -0.9], [3, 0.11, -2.1], [4, 0.04, -1.7]], headX: 0.485 },
   andreas: { terms: [[2, 0.12, -2.2], [3, 0.05, 0.7], [4, 0.04, -0.4]], headX: 0.483 },
 };
 
