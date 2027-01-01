@@ -4,11 +4,11 @@ Source of [mathematics.art](https://mathematics.art): mathematical visualization
 
 | Path | What it is |
 | --- | --- |
-| [`apps/site/`](apps/site/) | The website: home page, publications, legal notice and the polytope explorer at [polytopes.mathematics.art](https://polytopes.mathematics.art) (React/Vite, FastAPI, Docker, Traefik) |
+| [`apps/site/`](apps/site/) | The website: home page, publications, legal notice, the polytope explorer at [polytopes.mathematics.art](https://polytopes.mathematics.art) and the Syracuse law at [syracuse.mathematics.art](https://syracuse.mathematics.art) (React/Vite, FastAPI, Docker, Traefik) |
 | [`docs/`](docs/) | Deployment runbook, storage discipline and notes on the 4D catalogue access |
 | [`scripts/`](scripts/) | Developer tools, e.g. the remote Parquet probe for the 4D catalogue |
 
-Further tools (e.g. spectral, collatz) will be added as their own apps under `apps/`, each on its own subdomain.
+Every tool has its own subdomain. Tools that share the site's build and need no backend of their own live in `apps/site/src/<tool>/` (e.g. `syracuse/`); a tool that needs its own stack becomes its own app under `apps/`.
 
 ## Development
 
