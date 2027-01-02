@@ -4,7 +4,7 @@
 param(
     [string]$Server = "root@37.27.119.115",
     [string]$RemoteBase = "/opt/polytope5d",
-    [string]$KeyFile = (Join-Path $HOME ".ssh\id_ed25519_20260412")
+    [string]$KeyFile = (Join-Path $HOME ".ssh\hetzner_eldar")
 )
 
 $ErrorActionPreference = "Stop"
