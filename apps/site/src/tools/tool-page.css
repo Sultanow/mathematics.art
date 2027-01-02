@@ -170,3 +170,7 @@
   .tp-hear-chart,.tp-hear-box,.tp-land figure{padding:12px 10px}
   .tp-egg-stats{padding:12px 14px}
 }
+
+/* four link tiles: one row on wide screens, two by two in between */
+@media(min-width:1181px){.tp-root .mh-tiles.tp-tiles-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:821px) and (max-width:1180px){.tp-root .mh-tiles.tp-tiles-4{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -14,6 +14,7 @@ const ROOT = 'https://syracuse.mathematics.art/';
 const PREPRINT = 'https://www.preprints.org/manuscript/202612.2413';
 const LEAN = 'https://github.com/Sultanow/collatz/tree/master/07%20Basins%20of%20Attraction';
 const VIDEO = 'https://youtu.be/n1JhO7bOgMQ';
+const SLIDES = 'https://de.slideshare.net/slideshow/die-mathematische-zwickmuhle-collatz-und-das-syracuse-gesetz-zum-mitrechnen/289679949';
 const TAO = 'https://doi.org/10.1017/fmp.2022.8';
 
 const links = [
@@ -30,8 +31,8 @@ function DensityChart({ f, n, scale }) {
   const canvas = useRef(null);
   const width = useWidth(wrap);
   const [hover, setHover] = useState(null);
-  const height = width < 560 ? 250 : 330;
-  const m = { l: 54, r: 14, t: 16, b: 40 };
+  const height = width < 560 ? 266 : 346;
+  const m = { l: 54, r: 14, t: 16, b: 56 };
 
   const geom = useMemo(() => {
     if (!f || width < 100) return null;
@@ -96,11 +97,25 @@ function DensityChart({ f, n, scale }) {
     const mid = Math.round(m.l + geom.W / 2) + 0.5;
     ctx.strokeStyle = 'rgba(255,255,255,.16)';
     ctx.beginPath(); ctx.moveTo(mid, m.t); ctx.lineTo(mid, geom.base); ctx.stroke();
+    ctx.textBaseline = 'alphabetic';
+    // second digit: each half splits into x ≡ d₀ + 3d₁ (mod 9), d₁ = 0, 1, 2
+    if (n >= 2) {
+      ctx.strokeStyle = 'rgba(255,255,255,.28)';
+      for (let k = 1; k < 6; k += 1) {
+        if (k === 3) continue;
+        const x = Math.round(m.l + (k * geom.W) / 6) + 0.5;
+        ctx.beginPath(); ctx.moveTo(x, geom.base); ctx.lineTo(x, geom.base + 6); ctx.stroke();
+      }
+      ctx.fillStyle = '#8f8b84';
+      ctx.textAlign = 'center';
+      [1, 4, 7, 2, 5, 8].forEach((r, k) => ctx.fillText(String(r), m.l + ((k + 0.5) * geom.W) / 6, geom.base + 17));
+      ctx.textAlign = 'right';
+      ctx.fillText('mod 9', m.l - 8, geom.base + 17);
+    }
     ctx.fillStyle = '#a9a59d';
     ctx.textAlign = 'center';
-    ctx.textBaseline = 'alphabetic';
-    ctx.fillText('x ≡ 1 (mod 3)', m.l + geom.W / 4, height - 14);
-    ctx.fillText('x ≡ 2 (mod 3)', m.l + (3 * geom.W) / 4, height - 14);
+    ctx.fillText('x ≡ 1 (mod 3)', m.l + geom.W / 4, height - 12);
+    ctx.fillText('x ≡ 2 (mod 3)', m.l + (3 * geom.W) / 4, height - 12);
 
     // area and outline
     const top = [];
@@ -242,8 +257,10 @@ export default function SyracuseApp() {
             {densities[n] ? <DensityChart f={densities[n]} n={n} scale={scale} /> : <div className="tp-density tp-wait">Computing…</div>}
           </div>
           <p className="tp-note">
-            S is always a 3-adic unit, so residues divisible by 3 carry no mass and are left out; every block of the
-            picture is a cylinder x ≡ c (mod 3<sup>k</sup>). The density f of S lies in L<sup>p</sup> for every p &lt; 2 but not in
+            The axis runs through the residues in 3-adic order, reading the digits of x = d<sub>0</sub> + 3d<sub>1</sub> + 9d<sub>2</sub> + …
+            from the lowest up: the first digit splits it into x ≡ 1 and x ≡ 2 (mod 3), the second splits each half by x mod 9, and so
+            on – x sits at 0.d<sub>0</sub>d<sub>1</sub>d<sub>2</sub>… in base 3. Every block is a residue class x ≡ c (mod 3<sup>k</sup>), a ball
+            in ℤ<sub>3</sub>; residues divisible by 3 are left out, since S is always a 3-adic unit. The density f of S lies in L<sup>p</sup> for every p &lt; 2 but not in
             L<sup>2</sup>: its peaks keep growing – by a factor close to 3/2 per level – and H<sub>2</sub>(n) grows linearly in n.
           </p>
         </section>
@@ -327,7 +344,7 @@ export default function SyracuseApp() {
             <h2 id="tp-paper-title">Paper</h2>
             <p>Joshua Farrior and Eldar Sultanow</p>
           </header>
-          <div className="mh-tiles">
+          <div className="mh-tiles tp-tiles-4">
             <a className="mh-tile tp-card tp-link" href={PREPRINT} target="_blank" rel="noreferrer">
               <span className="tp-card-index">Preprint <span aria-hidden="true">↗</span></span>
               <h3>Primitive Fourier energy of the 3-adic Syracuse law</h3>
@@ -342,6 +359,11 @@ export default function SyracuseApp() {
               <span className="tp-card-index">Video <span aria-hidden="true">↗</span></span>
               <h3>The result explained</h3>
               <p>An explainer on superpolynomial convergence of the Fourier energy. YouTube.</p>
+            </a>
+            <a className="mh-tile tp-card tp-link" href={SLIDES} target="_blank" rel="noreferrer" hrefLang="de">
+              <span className="tp-card-index">Slides · German <span aria-hidden="true">↗</span></span>
+              <h3 lang="de">Die mathematische Zwickmühle</h3>
+              <p>Collatz and the Syracuse law to compute along: from the random model and the binary code to the 16‑bit blocks. SlideShare.</p>
             </a>
           </div>
         </section>
