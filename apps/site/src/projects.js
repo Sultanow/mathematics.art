@@ -26,7 +26,7 @@ export const projects = [
   {
     key: 'syracuse',
     title: 'Syracuse Law',
-    text: 'The 3-adic law behind Collatz-type dynamics: its density and primitive Fourier energy, computed exactly.',
+    text: 'A random series in the 3-adic integers: its density modulo 3ⁿ and its primitive Fourier energy.',
     url: 'https://syracuse.mathematics.art',
     status: 'live',
     visual: cardSyracuse,
@@ -42,7 +42,7 @@ export const projects = [
   {
     key: 'collatz',
     title: 'Collatz Dynamics',
-    text: 'Cycles and basins of the maps 3x + c: the share of the integers each cycle attracts, counted exactly.',
+    text: 'Cycles and basins of the maps 3x\u00a0+\u00a0c: which share of the integers each cycle attracts.',
     url: 'https://collatz.mathematics.art',
     status: 'live',
     visual: cardCollatz,

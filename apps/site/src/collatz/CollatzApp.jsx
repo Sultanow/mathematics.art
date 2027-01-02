@@ -154,7 +154,7 @@ export default function CollatzApp() {
           <p className="tp-lead">
             Every orbit enters a cycle or grows without bound. Which share of the integers does each cycle attract?
             The preprint proves that every basin has a logarithmic density. Below, the basins of the map you choose are
-            counted exactly, in your browser.
+            counted in your browser.
           </p>
         </section>
 
@@ -304,7 +304,7 @@ export default function CollatzApp() {
         <section id="method" className="mh-section math-container tp-section" aria-labelledby="tp-method-title">
           <header className="mh-section-head">
             <h2 id="tp-method-title">Method</h2>
-            <p>Exact counting, every n ≤ N.</p>
+            <p>Every n ≤ N is counted, no sampling.</p>
           </header>
           <div className="mh-tiles">
             <article className="mh-tile tp-card">

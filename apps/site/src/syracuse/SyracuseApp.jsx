@@ -212,7 +212,7 @@ export default function SyracuseApp() {
           <p className="tp-lead">
             A random series in the 3-adic integers with independent geometric exponents. Its law underlies{' '}
             <a href={TAO} target="_blank" rel="noreferrer">Tao’s theorem</a> that almost all Collatz orbits attain almost bounded
-            values. Below, its density and its primitive Fourier energies are computed exactly, in your browser.
+            values. Below, its density and its primitive Fourier energies are computed in your browser.
           </p>
         </section>
 
@@ -298,7 +298,7 @@ export default function SyracuseApp() {
         <section id="method" className="mh-section math-container tp-section" aria-labelledby="tp-method-title">
           <header className="mh-section-head">
             <h2 id="tp-method-title">Method</h2>
-            <p>Exact arithmetic on residues, no sampling.</p>
+            <p>Arithmetic on residues, no sampling.</p>
           </header>
           <div className="mh-tiles">
             <article className="mh-tile tp-card">
